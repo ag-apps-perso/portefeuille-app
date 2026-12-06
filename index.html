@@ -92,10 +92,12 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-accueil .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}
   #p-accueil .hero .big{font-size:56px}
   #evo{min-height:300px}
-  #lines{display:block;columns:3 300px;column-gap:16px}#lines .card{margin:0 0 16px;break-inside:avoid;padding:12px 16px}
-  @media(min-width:1400px){#lines{columns:4 250px}}
+  #lines{display:grid;gap:16px;align-items:stretch}#lines .lcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+  #lines .lcol>.card{margin:0;display:flex;flex-direction:column;flex:1 1 auto;padding:14px 18px}
+  #lines .lcol>.card>.row{flex:1 1 auto;align-items:center;padding:6px 0}
   #lines .card .ch{margin-bottom:2px}#lines .card h2{font-size:16px}
-  #lines .row{padding:6px 0}#lines .row .t b{font-size:14px}#lines .row .t span,#lines .row .v span{font-size:11.5px}#lines .row .v b{font-size:14px}
+  #lines.tight .lcol>.card{padding:10px 16px}#lines.tight .lcol>.card>.row{padding:2px 0}#lines.tight,#lines.tight .lcol{gap:12px}#saveMsg:empty{display:none}
+  #lines .row .t b,#lines .row .v b{font-size:15px}#lines .row .t span,#lines .row .v span{font-size:12px}
   #p-portefeuille>.ch{margin:0!important}
   #cfgForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}#cfgForm>.btn,#cfgForm>.note{grid-column:1/-1}
   #p-objectifs>.card:last-child,#p-choc>.card,#p-repartition>.card{grid-column:auto}
@@ -714,7 +716,7 @@ const avCol=k=>{const b=brandOf(k);if(b)return b+';color:'+(lum(b)>.4?'#101418':
 function renderLines(){
   const T=TOT(),g=new Map();for(const a of assets){const k=key(a,'plat');if(!g.has(k))g.set(k,[]);g.get(k).push(a)}
   const groups=[...g.entries()].map(([k,A])=>({k,A:A.sort((x,y)=>val(y)-val(x)),v:A.reduce((s,a)=>s+val(a),0)})).sort((x,y)=>y.v-x.v);
-  $('#lines').innerHTML=groups.length?groups.map(gr=>`<div class="card"><div class="ch"><h2><span class="row" style="padding:0;border:0;width:auto"><span class="av" style="background:${avCol(gr.k)};width:30px;height:30px;border-radius:9px;font-size:11px">${esc(ini(gr.k))}</span></span>${esc(gr.k)}</h2><b class="num">${esc(E(gr.v))}</b></div>${gr.A.map(a=>{const v=val(a),i=inv(a),pf=Number.isFinite(i)&&i?v/i-1:NaN;return`<button class="row" data-act="edit" data-id="${esc(a.id)}"><span class="t"><b>${esc(a.name)}</b><span>${esc([a.plan,a.type].filter(Boolean).join(' · '))}${a.action&&a.action!=='Suivre'?' · '+esc(a.action):''}</span></span><span class="v"><b>${esc(E(v))}</b><span class="${Number.isFinite(pf)?C(pf):'mut'}">${Number.isFinite(pf)?esc(P(pf)):esc(Pu(T?v/T:0,1))}</span></span></button>`}).join('')}</div>`).join(''):'<div class="card mut">Aucune ligne : touche « + Ajouter ».</div>';
+  $('#lines').innerHTML=groups.length?groups.map(gr=>`<div class="card"><div class="ch"><h2><span class="row" style="padding:0;border:0;width:auto"><span class="av" style="background:${avCol(gr.k)};width:30px;height:30px;border-radius:9px;font-size:11px">${esc(ini(gr.k))}</span></span>${esc(gr.k)}</h2><b class="num">${esc(E(gr.v))}</b></div>${gr.A.map(a=>{const v=val(a),i=inv(a),pf=Number.isFinite(i)&&i?v/i-1:NaN;return`<button class="row" data-act="edit" data-id="${esc(a.id)}"><span class="t"><b>${esc(a.name)}</b><span>${esc([a.plan,a.type].filter(Boolean).join(' · '))}${a.action&&a.action!=='Suivre'?' · '+esc(a.action):''}</span></span><span class="v"><b>${esc(E(v))}</b><span class="${Number.isFinite(pf)?C(pf):'mut'}">${Number.isFinite(pf)?esc(P(pf)):esc(Pu(T?v/T:0,1))}</span></span></button>`}).join('')}</div>`).join(''):'<div class="card mut">Aucune ligne : touche « + Ajouter ».</div>';fitLines();
 }
 let donDim='cls';
 function fiHit(){const f=fiState(),T=TOT(),c=C_(),B=dcaPlan().B,F=flowMonths(),M=12*45,mid=project(T,B,num(c.grow),M,0,F);const need=m=>12*num(f.income)*Math.pow(1+num(f.infl)/100,m/12)/(1-num(f.tax)/100)/(num(f.rate)/100);return mid.findIndex((v,m)=>v>=need(m))}
@@ -905,7 +907,15 @@ const trRO=new ResizeObserver(()=>drawTraj());trRO.observe($('#tr'));const fiRO=
 
 /* ---------- navigation et bulles ---------- */
 const PAGES=['accueil','portefeuille','allocation','objectifs','plus','baisses','choc','rendements','repartition','reglages','cours'],NAVOF={baisses:'plus',choc:'plus',rendements:'plus',repartition:'plus',reglages:'plus',cours:'plus'};
-function go(){let p=location.hash.slice(1);if(!PAGES.includes(p))p='accueil';document.querySelectorAll('.page').forEach(s=>{s.hidden=s.id!=='p-'+p});document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',(a.dataset.p===p||a.dataset.p===NAVOF[p])?'page':'false'));$('#tip').hidden=true;window.scrollTo(0,0)}
+function fitLines(){const L=$('#lines');if(!L)return;const cards=[...L.querySelectorAll(':scope>.card,:scope>.lcol>.card')];
+  if(innerWidth<1000){if(L.querySelector('.lcol')){L.style.cssText='';cards.forEach(c=>{c.style.flexGrow='';L.appendChild(c)});L.querySelectorAll('.lcol').forEach(x=>x.remove())}return}
+  if(!cards.length)return;const W=L.clientWidth||innerWidth-300,w=c=>c.querySelectorAll(':scope>.row').length+1.3;
+  let best=null;for(let n=2;n<=4;n++){if(W/n<300)break;const col=Array.from({length:n},()=>({h:0,c:[]}));for(const c of cards){const m=col.reduce((a,b)=>b.h<a.h?b:a);m.c.push(c);m.h+=w(c)}const hs=col.map(x=>x.h),sc=Math.max(...hs)-Math.min(...hs)+Math.max(...hs)*.15;if(!best||sc<best.sc)best={n,col,sc}}
+  L.querySelectorAll('.lcol').forEach(x=>x.remove());L.style.gridTemplateColumns='repeat('+best.n+',minmax(0,1fr))';
+  for(const x of best.col){const d=document.createElement('div');d.className='lcol';x.c.forEach(c=>{c.style.flexGrow=w(c);d.appendChild(c)});L.appendChild(d)}
+  L.style.minHeight='0';L.classList.remove('tight');if(!$('#p-portefeuille').hidden){const D=document.documentElement;if(D.scrollHeight>innerHeight)L.classList.add('tight');const top=L.getBoundingClientRect().top+scrollY;let av=innerHeight-top;L.style.minHeight=av+'px';const ov=D.scrollHeight-innerHeight;if(ov>0)L.style.minHeight=Math.max(0,av-ov)+'px'}}
+addEventListener('resize',()=>{clearTimeout(fitLines.t);fitLines.t=setTimeout(fitLines,120)});
+function go(){let p=location.hash.slice(1);if(!PAGES.includes(p))p='accueil';document.querySelectorAll('.page').forEach(s=>{s.hidden=s.id!=='p-'+p});document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',(a.dataset.p===p||a.dataset.p===NAVOF[p])?'page':'false'));$('#tip').hidden=true;window.scrollTo(0,0);fitLines()}
 window.addEventListener('hashchange',go);go();
 document.addEventListener('click',e=>{const t=$('#tip'),b=e.target.closest('.i');if(!b){t.hidden=true;return}const txt=b.dataset.tip||(b.dataset.from&&$('#'+b.dataset.from)?$('#'+b.dataset.from).textContent:'');if(!txt)return;if(!t.hidden&&t._b===b){t.hidden=true;return}t._b=b;t.textContent=txt;t.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(300,innerWidth-24);t.style.width=w+'px';t.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+'px';t.style.top=(r.bottom+window.scrollY+8)+'px'});
 window.addEventListener('scroll',()=>{$('#tip').hidden=true},{passive:true});
