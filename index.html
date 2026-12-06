@@ -220,7 +220,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   <h1>Allocation</h1>
   <div class="card">
     <div class="seg" id="dimSeg" role="group" aria-label="Axe d'analyse" style="margin-bottom:10px"></div>
-    <div class="tools" style="justify-content:space-between;margin-bottom:4px"><div class="seg" id="horSeg" role="group" aria-label="Horizon"><button data-h="t1" aria-pressed="true">Cible 1 an</button><button data-h="t5" aria-pressed="false">Cible 5 ans</button></div><button class="i" data-from="allocLede">i</button></div>
+    <div class="tools" style="justify-content:space-between;margin-bottom:4px"><div class="seg" id="horSeg" role="group" aria-label="Horizon"><button data-h="t1" aria-pressed="true">Cible 1 an</button><button data-h="t5" aria-pressed="false">Cible 5 ans</button></div><span style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-act="editTargets">Modifier les cibles</button><button class="i" data-from="allocLede">i</button></span></div>
     <p class="hide" id="allocH"></p><div class="tipsrc" id="allocLede"></div>
     <div id="alloc"></div>
   </div>
@@ -390,6 +390,26 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
   </form>
 </div>
 
+<div class="dlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tT">
+  <form class="box" id="tForm" style="max-width:760px" novalidate>
+    <h3 id="tT">Cibles d'allocation</h3>
+    <p class="mut" style="margin-top:0">Part visée de chaque ligne dans tout le portefeuille. Chaque colonne doit faire 100 %.</p>
+    <div class="tgrid" id="tRows"></div>
+    <div class="tfoot"><span>Total</span><span></span><span id="tS1" class="num"></span><span id="tS5" class="num"></span></div>
+    <div class="tools" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm ghost" data-act="tNorm" data-h="t1">Ramener 1 an à 100 %</button><button type="button" class="btn sm ghost" data-act="tNorm" data-h="t5">Ramener 5 ans à 100 %</button><button type="button" class="btn sm ghost" data-act="tCopy">Copier 1 an → 5 ans</button></div>
+    <p class="err" id="tErr"></p>
+    <div class="acts"><span></span><span style="display:flex;gap:10px"><button type="button" class="btn ghost" data-act="tclose">Annuler</button><button class="btn" type="submit">Enregistrer</button></span></div>
+  </form>
+</div>
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 92px;gap:6px 10px;align-items:center;font-size:13px}
+.tgrid .th{font-size:11px;font-weight:700;color:var(--sl);text-transform:uppercase;letter-spacing:.03em}.tgrid .th.num{text-align:right}
+.tgrid .gp{grid-column:1/-1;font-weight:800;font-size:12px;color:var(--sl);margin-top:8px;display:flex;align-items:center;gap:8px}
+.tgrid .nm b{display:block;font-size:13.5px}.tgrid input{min-height:36px;text-align:right;padding:4px 8px}
+@media(max-width:600px){.tgrid,.tfoot{grid-template-columns:minmax(0,1fr) 48px 70px 70px;gap:6px 6px}}
+.tgrid input.chg{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel)}
+.tfoot{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 92px;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-weight:800;position:sticky;bottom:-18px;background:var(--card);padding-bottom:6px}
+</style>
 <div class="dlg" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gT_">
   <form class="box" id="gForm" style="max-width:560px">
     <h3 id="gT_">Connexion à tes données</h3>
@@ -834,7 +854,25 @@ function openDlg(a){
   const del=$('#fDel');del.style.visibility=a?'visible':'hidden';del.textContent='Supprimer';del.dataset.armed='';
   $('#dlg').classList.add('on');if(!a)$('#fName').focus();
 }
-const closeDlg=()=>{$('#dlg').classList.remove('on');$('#mdlg').classList.remove('on')};
+const closeDlg=()=>{$('#dlg').classList.remove('on');$('#mdlg').classList.remove('on');$('#tdlg').classList.remove('on')};
+let tDraft={};
+function openTargets(){tDraft={};const T=TOT();const by=new Map();for(const a of assets){const k=key(a,'plat');if(!by.has(k))by.set(k,[]);by.get(k).push(a)}
+  const groups=[...by.entries()].map(([k,A])=>({k,A:A.sort((x,y)=>val(y)-val(x)),v:A.reduce((s,a)=>s+val(a),0)})).sort((x,y)=>y.v-x.v);
+  for(const a of assets)tDraft[a.id]={t1:num(a.t1),t5:num(a.t5)};
+  $('#tRows').innerHTML='<span class="th">Ligne</span><span class="th num">Actuel</span><span class="th num">Cible 1 an</span><span class="th num">Cible 5 ans</span>'+groups.map(g=>`<div class="gp"><span class="av" style="background:${avCol(g.k)};width:20px;height:20px;border-radius:6px;font-size:8px;display:inline-grid;place-items:center">${esc(ini(g.k))}</span>${esc(g.k)}</div>`+g.A.map(a=>`<span class="nm"><b>${esc(a.name)}</b></span><span class="num mut">${esc(Pu(T?val(a)/T:0,1))}</span><input type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Cible 1 an ${esc(a.name)}" data-tid="${esc(a.id)}" data-h="t1" value="${esc(num(a.t1))}"><input type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Cible 5 ans ${esc(a.name)}" data-tid="${esc(a.id)}" data-h="t5" value="${esc(num(a.t5))}">`).join('')).join('');
+  tSums();$('#tErr').textContent='';delete $('#tForm').dataset.armed;$('#tdlg').classList.add('on')}
+function tSums(){for(const h of['t1','t5']){const S=Object.values(tDraft).reduce((s,d)=>s+num(d[h]),0),el=$(h==='t1'?'#tS1':'#tS5'),ok=Math.abs(S-100)<0.05;el.textContent=nf(S,1)+' %'+(ok?' ✓':'');el.className='num '+(ok?'pos':'neg')}
+  document.querySelectorAll('#tRows input').forEach(i=>{const a=assets.find(x=>x.id===i.dataset.tid);i.classList.toggle('chg',!!a&&Math.abs(num(a[i.dataset.h])-num(i.value))>1e-9)})}
+$('#tRows').addEventListener('input',e=>{const i=e.target;if(!i.dataset.tid)return;tDraft[i.dataset.tid][i.dataset.h]=+String(i.value).replace(',','.')||0;tSums()});
+function tFill(){document.querySelectorAll('#tRows input').forEach(i=>{i.value=Math.round(tDraft[i.dataset.tid][i.dataset.h]*100)/100});tSums()}
+$('#tForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const act=b.dataset.act;
+  if(act==='tclose'){closeDlg();return}
+  if(act==='tNorm'){const h=b.dataset.h,S=Object.values(tDraft).reduce((s,d)=>s+num(d[h]),0);if(!S)return;let acc=0,ids=Object.keys(tDraft).filter(id=>tDraft[id][h]>0);ids.forEach(id=>{tDraft[id][h]=Math.round(tDraft[id][h]*100/S*10)/10;acc+=tDraft[id][h]});const big=ids.sort((x,y)=>tDraft[y][h]-tDraft[x][h])[0];if(big)tDraft[big][h]=Math.round((tDraft[big][h]+100-acc)*10)/10;tFill()}
+  if(act==='tCopy'){for(const d of Object.values(tDraft))d.t5=d.t1;tFill()}});
+$('#tForm').addEventListener('submit',async e=>{e.preventDefault();const ch={};for(const a of assets){const d=tDraft[a.id];if(!d)continue;if(Math.abs(num(a.t1)-d.t1)>1e-9||Math.abs(num(a.t5)-d.t5)>1e-9)ch[a.id]={t1:d.t1,t5:d.t5}}
+  if(!Object.keys(ch).length){closeDlg();return}
+  const S1=Object.values(tDraft).reduce((s,d)=>s+d.t1,0),S5=Object.values(tDraft).reduce((s,d)=>s+d.t5,0),f=$('#tForm');if((Math.abs(S1-100)>=.05||Math.abs(S5-100)>=.05)&&!f.dataset.armed){f.dataset.armed='1';$('#tErr').textContent='Les totaux ne font pas 100 % (1 an : '+nf(S1,1)+' %, 5 ans : '+nf(S5,1)+' %). Clique encore sur Enregistrer pour confirmer.';return}
+  delete f.dataset.armed;try{await mutate(D=>{for(const[id,v]of Object.entries(ch)){if(D.assets[id]){D.assets[id].t1=v.t1;D.assets[id].t5=v.t5}}});closeDlg()}catch(err){$('#tErr').textContent='Enregistrement impossible ('+(err&&err.code||'erreur')+').'}});
 $('#aForm').addEventListener('submit',async e=>{
   e.preventDefault();const id=$('#fId').value,old=assets.find(x=>x.id===id);
   let a={...(old?clone(old):{hist:[]}),id:id||nid('a')};
@@ -890,6 +928,7 @@ document.addEventListener('click',async e=>{
   if(act==='add')openDlg(null);
   else if(act==='edit')openDlg(assets.find(a=>a.id===b.dataset.id));
   else if(act==='close'||act==='mclose')closeDlg();
+  else if(act==='editTargets')openTargets();
   else if(act==='gclose'){if(GH)$('#gdlg').classList.remove('on')}
   else if(act==='addMove')openMove(null);
   else if(act==='buyDip'){const src=[...cashLines()].sort((x,y)=>val(y)-val(x))[0];openMove({type:'Achat sur baisse',line:b.dataset.id,amount:b.dataset.amt,palier:b.dataset.pal,src:src?src.id:''})}
