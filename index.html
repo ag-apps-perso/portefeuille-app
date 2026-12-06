@@ -129,6 +129,27 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-accueil .c-rend .kpis div{padding:8px 10px}#p-accueil .c-rend .kpis b{font-size:16px}
 }
 </style>
+<style>
+@media(min-width:1000px) and (min-height:640px){
+  #p-allocation:not([hidden]){grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto;height:calc(100vh - 98px);gap:16px;align-items:stretch}
+  #p-allocation>h1{grid-column:1/-1}
+  #p-allocation>div.card{min-height:0;overflow:auto;scrollbar-width:thin;margin:0}
+  #p-allocation>div.card:nth-of-type(1){grid-column:1;grid-row:2/4}
+  #p-allocation>div.card:nth-of-type(1),#p-allocation>div.card:nth-of-type(2){display:flex;flex-direction:column}#p-allocation #alloc,#p-allocation #dca{flex:1 0 auto;display:flex;flex-direction:column}#p-allocation #alloc>.ar,#p-allocation #dca>.row{flex:1 0 auto;max-height:110px}
+  #p-allocation>div.card:nth-of-type(2){grid-column:2;grid-row:2}
+  #p-allocation>div.card:nth-of-type(3){grid-column:2;grid-row:3;max-height:32vh}
+  #p-allocation .ar{padding:9px 0;gap:4px 16px;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 110px minmax(0,270px);grid-template-areas:"nm tr nu me"}
+  #p-allocation .ar .nm{grid-area:nm}#p-allocation .ar .track{grid-area:tr;grid-column:auto}#p-allocation .ar>.num{grid-area:nu;text-align:right}#p-allocation .ar .meta{grid-area:me;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:12px}#p-allocation #dca .row{padding:3px 0;line-height:1.2}#p-allocation #dca .row .t b,#p-allocation #dca .row .v b{font-size:14px}#p-allocation #dca .row .t span,#p-allocation #dca .row .v span{font-size:11.5px}#p-allocation #logDcaBtn{margin-top:8px!important}#p-allocation #dcaMsg:empty{display:none}#p-allocation .seg{margin-bottom:6px!important}#p-allocation #arb td{padding-top:6px;padding-bottom:6px}
+  #p-objectifs:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 98px);gap:16px;align-items:stretch}
+  #p-objectifs>h1{grid-column:1/-1}
+  #p-objectifs>.card,#p-objectifs>.card:last-child{grid-column:auto;min-height:0;overflow:auto;scrollbar-width:thin;margin:0;display:flex;flex-direction:column}
+  #p-objectifs .card>.fig{flex:1 1 0;min-height:130px!important}
+  #p-objectifs>.card:nth-of-type(1){grid-column:1;grid-row:2}#p-objectifs>.card:nth-of-type(2){grid-column:1;grid-row:3}#p-objectifs>.card:nth-of-type(3){grid-column:2;grid-row:2/4}
+  #p-objectifs>.card:nth-of-type(-n+2) .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#p-objectifs .legend2{margin-top:4px}
+  #p-objectifs .kpis{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}#p-objectifs .kpis div{padding:8px 10px}#p-objectifs .kpis b{font-size:16px}
+  #p-objectifs .insight{margin:2px 0 8px}
+}
+</style>
 
 
 
@@ -550,7 +571,7 @@ function drawTraj(){
   $('#trLede').textContent='Projection mensuelle depuis '+E(T)+' avec '+E(B)+' de DCA par mois'+(grow?' (+'+nf(grow,1)+' %/an)':'')+(Ftot?', '+E(Ftot)+' d\'apports exceptionnels réinvestis ('+FL.map(f=>f.label).join(', ')+')':'')+' et le rendement attendu de tes lignes, qui évolue vers celui de tes cibles.'+(Ftot?' Sans ces apports : '+K(noF)+'.':'');
   $('#trK').innerHTML=[['Projeté fin '+Y,K(Vend),'hl'],['Objectif',K(goal),''],['DCA mensuel nécessaire',need>=19999?'> 20 000 €':need<=0?'0 € (apports suffisants)':E(need),''],['Avec ton DCA actuel, objectif atteint',hitD?hitD.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'au-delà de 40 ans','']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
   const s=$('#trSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const narrow=W<520,l=narrow?8:62,r=12,t=14,b=30,top=Math.max(goal,hi[hi.length-1])*1.06,bot=0;
+  const narrow=W<400,l=narrow?8:62,r=12,t=14,b=30,top=Math.max(goal,hi[hi.length-1])*1.06,bot=0;
   const x=m=>l+m/months*(W-l-r),y=v=>t+(1-(v-bot)/(top-bot))*(H-t-b);
   let g=axes(W,H,l,r,t,b,bot,top,K);
   for(let yr=now.getFullYear()+1;yr<=Y;yr++){const m=(yr-now.getFullYear())*12-now.getMonth();if(narrow&&(yr-now.getFullYear())%2)continue;g+=`<text x="${x(m)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sl)">${yr}</text>`}
@@ -584,7 +605,7 @@ function drawFI(){
   $('#fiLede').textContent='Il faut un capital qui, retiré à '+nf(num(f.rate),1)+' % par an, verse '+E(num(f.income))+' net par mois. Aujourd\'hui, ton portefeuille en verserait '+E(passive)+'.';
   $('#fiK').innerHTML=[['Capital nécessaire aujourd\'hui',K(need(0)),''],['Atteint (rendement attendu)',hm>=0?fmtD(hm):'–','hl'],['Si rendement −2 pts',hl>=0?fmtD(hl)+(by?' ('+age(hl)+' ans)':''):'au-delà','' ],['Si rendement +2 pts',hh>=0?fmtD(hh)+(by?' ('+age(hh)+' ans)':''):'au-delà','']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
   const s=$('#fiSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const end=Math.min(M,Math.max(hl>=0?hl:0,hm>=0?hm:0,12*12)+36),narrow=W<520,l=narrow?8:62,r=12,t=14,b=30;
+  const end=Math.min(M,Math.max(hl>=0?hl:0,hm>=0?hm:0,12*12)+36),narrow=W<400,l=narrow?8:62,r=12,t=14,b=30;
   const top=Math.max(need(end),mid[end])*1.08,x=m=>l+m/end*(W-l-r),y=v=>t+(1-Math.min(v,top)/top)*(H-t-b);
   let g=axes(W,H,l,r,t,b,0,top,K);const yrs=Math.ceil(end/12),st=narrow?Math.max(2,Math.ceil(yrs/4)):Math.max(1,Math.ceil(yrs/10));
   for(let k=st;k*12<=end;k+=st){const m=k*12-now.getMonth();g+=`<text x="${x(m)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sl)">${now.getFullYear()+k}</text>`}
@@ -599,7 +620,7 @@ function drawCI2(){
   $('#ci2H').textContent='L\'effet seul : '+K(T)+' deviennent '+K(end)+' en '+Y+' ans, sans rien ajouter';
   $('#ci2Lede').textContent='À '+nf(rates[0][0],1)+' %/an, la valeur double tous les '+nf(dbl,1)+' ans : les 10 premières années semblent plates, puis chaque année rapporte plus que la précédente. C\'est la forme de la courbe qui compte, pas le niveau exact.';
   const s=$('#ci2Svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const narrow=W<520,l=narrow?8:62,r=narrow?12:150,t=14,b=30,top=end*1.06,x=yy=>l+yy/Y*(W-l-r),y=vv=>t+(1-vv/top)*(H-t-b),now=new Date().getFullYear();
+  const narrow=W<400,l=narrow?8:62,r=narrow?12:Math.min(150,Math.round(W*.28)),t=14,b=30,top=end*1.06,x=yy=>l+yy/Y*(W-l-r),y=vv=>t+(1-vv/top)*(H-t-b),now=new Date().getFullYear();
   let g=axes(W,H,l,r,t,b,0,top,K);for(let k=0;k<=Y;k+=narrow?10:5)g+=`<text x="${x(k)}" y="${H-8}" text-anchor="${k===0?'start':k===Y?'end':'middle'}" font-size="12" fill="var(--sl)">${k?(narrow?now+k:k+' ans'):now}</text>`;
   let d='',lab='',prev=null;rates.forEach(([rt,nm,col,w],i)=>{const pts=[];for(let k=0;k<=Y*4;k++){const yy=k/4;pts.push((k?'L':'M')+x(yy).toFixed(1)+' '+y(v(rt,yy)).toFixed(1))}
     if(i===0)d+=`<path d="${pts.join('')}L${x(Y)} ${y(0)}L${x(0)} ${y(0)}Z" fill="rgba(255,216,74,.35)"/>`;
@@ -622,7 +643,7 @@ function drawCI(){
   $('#ciLeg').innerHTML=L.map(l=>`<span><i style="background:${l[1]}${l[1]==='var(--yel)'?';box-shadow:0 0 0 1px #101418':''}"></i>${l[0]}</span>`).join('');
   $('#ciT').innerHTML='<thead><tr><th>Année</th><th class="num">Valeur fin d\'année</th><th class="num">Versé dans l\'année</th><th class="num">Intérêts de l\'année</th><th class="num">Intérêts cumulés</th><th class="num">Part des intérêts</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><b>${r.y}</b></td><td class="num">${esc(E(r.V))}</td><td class="num">${esc(E(r.put))}</td><td class="num pos">${esc(Es(r.iy))}</td><td class="num">${esc(E(r.ic))}</td><td class="num">${esc(Pu(r.V?r.ic/r.V:0,0))}</td></tr>`).join('')+'</tbody>';
   const s=$('#ciSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const narrow=W<520,l=narrow?8:62,r=narrow?12:120,t=14,b=30,top=last.V*1.06;
+  const narrow=W<400,l=narrow?8:62,r=narrow?12:Math.min(120,Math.round(W*.24)),t=14,b=30,top=last.V*1.06;
   const x=m=>l+m/months*(W-l-r),y=v=>t+(1-v/top)*(H-t-b);
   let g=axes(W,H,l,r,t,b,0,top,K);const step=Math.max(1,Math.ceil((ciYears-now.getFullYear())/(narrow?4:10)));
   for(let yr=now.getFullYear()+1;yr<=ciYears;yr+=1){if((yr-now.getFullYear())%step)continue;const m=(yr-now.getFullYear())*12-now.getMonth();g+=`<text x="${x(m)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sl)">${yr}</text>`}
