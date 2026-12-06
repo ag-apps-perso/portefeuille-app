@@ -102,14 +102,15 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .eye .e-off{display:none}body.priv .eye .e-off{display:inline}body.priv .eye .e-open{display:none}
 /* accueil grand écran : tout visible sans défiler */
 @media(min-width:1000px) and (min-height:640px){
-  #p-accueil:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 98px);gap:16px;align-items:stretch}
+  #p-accueil:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);height:calc(100vh - 98px);gap:16px;align-items:stretch}
   #p-accueil>.c-plat,#p-accueil>.c-rep,#p-accueil>.c-rend{align-self:stretch}
-  #p-accueil>.hero{grid-column:1/9;display:flex;flex-direction:column;margin:0}
+  #p-accueil>.hero{grid-column:1/9;grid-row:1;display:flex;flex-direction:column;margin:0}
   #p-accueil .hero .big{font-size:46px}
-  #p-accueil #evo{min-height:0;height:auto;flex:1 1 150px;max-height:260px}
-  #p-accueil>.tiles{grid-column:9/13;grid-template-columns:1fr 1fr;gap:16px;align-content:stretch}
-  #p-accueil .tile{min-height:0;padding:14px}
-  #p-accueil>.c-plat{grid-column:1/5}#p-accueil>.c-rep{grid-column:5/9}#p-accueil>.c-rend{grid-column:9/13}
+  #p-accueil #evo{min-height:0;height:clamp(110px,calc(100vh - 780px),220px);flex:0 0 auto}
+  #p-accueil>.tiles{grid-column:1/9;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+  #p-accueil .tile{min-height:0;padding:12px 14px}
+  #p-accueil>.c-plat{grid-column:9/13;grid-row:1/4;margin:0}
+  #p-accueil>.c-rep{grid-column:1/5;grid-row:3;margin:0}#p-accueil>.c-rend{grid-column:5/9;grid-row:3;margin:0}
   #p-accueil>.c-plat,#p-accueil>.c-rep,#p-accueil>.c-rend{min-height:0;overflow:auto;scrollbar-width:thin}
   #p-accueil .c-plat .row{padding:7px 0}#p-accueil .c-plat .av{width:32px;height:32px;border-radius:10px;font-size:12px}
   #p-accueil .donut{grid-template-columns:120px minmax(0,1fr);gap:12px}#p-accueil .donut svg{width:120px;height:120px}
