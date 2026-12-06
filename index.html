@@ -103,7 +103,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #cfgForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}#cfgForm>.btn,#cfgForm>.note{grid-column:1/-1}
   #p-objectifs>.card:last-child,#p-choc>.card,#p-repartition>.card{grid-column:auto}
   #p-objectifs>.card:last-child{grid-column:1/-1}
-  #p-baisses>.card:nth-of-type(2){grid-row:span 2}
+  #p-baisses:not([hidden]){grid-template-rows:auto auto auto auto 1fr}#p-baisses>.card:nth-of-type(1){grid-column:1;grid-row:3}#p-baisses>.card:nth-of-type(3){grid-column:1;grid-row:4}#p-baisses>.card:nth-of-type(2){grid-column:2;grid-row:3/6}
   .rep{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
   .fig{min-height:280px}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -273,13 +273,13 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   </div>
 </section>
 
-<style>.spark{width:90px;height:26px;display:block}.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:12px}.ladder div{background:var(--cd);border-radius:12px;padding:8px 10px;font-size:12px;border-top:3px solid var(--ln)}.ladder b{display:block;font-size:16px}</style>
+<style>.spark{width:90px;height:26px;display:block}.lh{margin:10px 0 0;font-size:12px;font-weight:800;color:var(--sl);text-transform:uppercase;letter-spacing:.04em}.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:12px}.ladder div{background:var(--cd);border-radius:12px;padding:8px 10px;font-size:12px;border-top:3px solid var(--ln)}.ladder b{display:block;font-size:16px}</style>
 <section class="page" id="p-baisses" hidden>
   <a class="back" href="#plus">‹ Plus</a><h1>Baisses et réserve</h1>
   <div class="card"><div class="ch"><h2>Réserve <button class="i" data-tip="Réserve unique : chaque palier donne droit à une part de la réserve de départ (réserve actuelle + achats sur baisse des 6 derniers mois), servie palier le plus profond d'abord, sans jamais dépasser la réserve disponible. « J'ai investi » enregistre l'achat et le déduit de la ligne de cash.">i</button></h2></div>
     <p class="insight" id="ddH"></p><div class="tipsrc" id="ddLede"></div><div class="kpis" id="resK" style="margin:0"></div></div>
   <div class="card"><div class="ch"><h2>Lignes cotées</h2></div><div id="dd"></div></div>
-  <div class="card"><div class="ch"><h2>Échelle de baisse <button class="i" data-tip="Baisse mesurée depuis le plus haut des 6 derniers mois. Une ligne peut avoir son propre seuil (ex. crypto à −40 %) : l'échelle est alors décalée pour elle.">i</button></h2></div><div class="ladder" id="ladder"></div></div>
+  <div class="card"><div class="ch"><h2>Échelle de baisse <button class="i" data-tip="Baisse mesurée depuis le plus haut des 6 derniers mois. La crypto, beaucoup plus volatile, a sa propre échelle. Le montant d'un palier (part de la réserve) est partagé entre les lignes qui l'ont franchi, au prorata de leur cible à 1 an.">i</button></h2></div><div id="ladder"></div></div>
 </section>
 
 <style>.sl{display:grid;grid-template-columns:minmax(0,90px) minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:6px;font-size:13px}.sl input[type=range]{min-height:32px;padding:0;border:0;accent-color:#101418;background:none}
@@ -328,6 +328,7 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
       <label class="f">Réserve d'opportunité (€)<input id="cRes" type="number" min="0" step="10" inputmode="decimal"><small>0 = lignes « Cash rémunéré »</small></label></div></div>
     <div class="card"><div class="ch"><h2>Apports exceptionnels <button class="i" data-tip="Ventes, héritages, primes… Montant net (après prêt, frais et impôts), réinvesti le mois indiqué.">i</button></h2><button type="button" class="btn ghost sm" data-act="addFlow">+</button></div><div id="flowRows"></div></div>
     <div class="card"><div class="ch"><h2>Échelle de baisse</h2><button type="button" class="btn ghost sm" data-act="addLad">+</button></div><div class="lrow mut sm" style="font-weight:700"><span>Baisse ≥</span><span>Signal</span><span>Part %</span><span></span></div><div id="ladRows"></div></div>
+    <div class="card"><div class="ch"><h2>Échelle de baisse crypto</h2><button type="button" class="btn ghost sm" data-act="addLadC">+</button></div><div class="lrow mut sm" style="font-weight:700"><span>Baisse ≥</span><span>Signal</span><span>Part %</span><span></span></div><div id="ladRowsC"></div></div>
     <div class="card"><div class="ch"><h2>Imposition des gains <button class="i" data-tip="Taux 2026 : flat tax 31,4 % ; assurance vie 30 % avant 8 ans ; PEA de plus de 5 ans et PEE : 18,6 % ; Livret A : 0.">i</button></h2></div><div id="taxRows"></div></div>
     <div class="card"><div class="ch"><h2>Couleurs des plateformes <button class="i" data-tip="Couleur de la pastille de chaque plateforme. Par défaut, la couleur de la marque quand elle est connue.">i</button></h2></div><div id="colRows"></div></div>
     <button class="btn wide" type="submit">Enregistrer les réglages</button><p class="note" id="cfgMsg" aria-live="polite"></p>
@@ -446,6 +447,9 @@ const fm=s=>pd(s+'-01').toLocaleDateString('fr-FR',{month:'short',year:'2-digit'
 const DAY=864e5,num=v=>{const n=+v;return Number.isFinite(n)?n:0};
 const COLS=['#101418','#ffd84a','#3a64c8','#d4483a','#3f9a63','#8a5cc2','#e8892a','#45b5bd','#9aa5b1','#b5487a','#6b4f2e','#c9d24a','#2f8f8a','#e3a8b8','#5b6672','#a8c96a'];
 const DEFLAD=[{t:5,sig:'Correction légère',act:'Surveiller',part:0},{t:10,sig:'Correction standard',act:'Investir 25 % de la réserve',part:25},{t:15,sig:'Baisse significative',act:'Investir 25 % supplémentaires',part:50},{t:20,sig:'Baisse significative',act:'Investir 25 % supplémentaires',part:75},{t:25,sig:'Marché baissier profond',act:'Investir la totalité',part:100}];
+const DEFLADC=[{t:20,sig:'Correction crypto',act:'Surveiller',part:0},{t:30,sig:'Baisse crypto',act:'Investir 25 % du palier',part:25},{t:40,sig:'Forte baisse crypto',act:'Investir 50 %',part:50},{t:50,sig:'Krach crypto',act:'Investir 75 %',part:75},{t:60,sig:'Hiver crypto',act:'Investir la totalité',part:100}];
+const isCrypto=a=>a.vol?a.vol==='crypto':/crypto/i.test(String(a.cls||'')+' '+String(a.type||''));
+const ladBase=a=>(isCrypto(a)?(C_().ladderCrypto||DEFLADC):(C_().ladder||DEFLAD)).map(r=>({...r,t:num(r.t),part:num(r.part)})).sort((x,y)=>x.t-y.t);
 const DEF={budget:834,tol:15,reserve:0,ladder:DEFLAD,goal:600000,goalYear:2034,grow:0,dcaDay:1,tax:{},flows:[],fi:{income:1502,rate:4,infl:2,tax:15},birthYear:0};
 const DIMS=[['line','Ligne'],['plat','Plateforme'],['cls',"Classe d'actifs"],['reg','Région'],['regx','Région réelle'],['type','Type de support'],['plan','Plan']];
 const PRE={mod:{Actions:15,PE:15,Crypto:35,Immo:5,P2P:5,'Obligat°':2},crash:{Actions:40,PE:35,Crypto:70,Immo:15,P2P:15,'Obligat°':5},crypto:{Actions:10,PE:5,Crypto:75,Immo:0,P2P:0,'Obligat°':0}};
@@ -477,7 +481,7 @@ function sig(a){
   const mm=d=>{const w=win(d);return w.length>=3?w.reduce((x,y)=>x+y,0)/w.length:NaN};
   return{p,hi,dd:p/hi-1,v50:p/mm(50)-1,v200:p/mm(200)-1,spark:win(365)};
 }
-function ladderOf(a){const L=(C_().ladder||DEFLAD).map(r=>({...r,t:num(r.t),part:num(r.part)})).sort((x,y)=>x.t-y.t);const first=(L.find(r=>r.part>0)||{t:0}).t,off=num(a.seuil)>0?num(a.seuil)-first:0;return L.map(r=>({...r,t:r.t+off}))}
+function ladderOf(a){const L=ladBase(a);const first=(L.find(r=>r.part>0)||{t:0}).t,off=num(a.seuil)>0?num(a.seuil)-first:0;return L.map(r=>({...r,t:r.t+off}))}
 function level(a,g){const L=ladderOf(a);if(!g)return{cur:null,next:L[0]};let cur=null;for(const r of L)if(g.dd<=-r.t/100)cur=r;return{cur,next:L.find(r=>!cur||r.t>cur.t)}}
 const cashLines=()=>assets.filter(a=>String(a.type||'').toLowerCase()==='cash rémunéré');
 const reserve=()=>num(C_().reserve)>0?num(C_().reserve):cashLines().reduce((s,a)=>s+val(a),0);
@@ -486,7 +490,9 @@ function reservePlan(){
   const R=reserve(),dep=new Map();
   for(const m of moves)if(m.type==='Achat sur baisse'&&ageDays(m.date)<=182)dep.set(m.line,(dep.get(m.line)||0)+num(m.amount));
   const D=[...dep.values()].reduce((s,v)=>s+v,0),R0=R+D;
-  const rows=assets.filter(quoted).map(a=>{const g=sig(a),lv=level(a,g);const d=dep.get(a.id)||0;const cap=lv.cur?num(lv.cur.part)/100*R0:0;return{a,g,lv,dep:d,cap,need:Math.max(0,cap-d),alloc:0}});
+  const rows=assets.filter(quoted).map(a=>{const g=sig(a),lv=level(a,g);return{a,g,lv,dep:dep.get(a.id)||0,w:num(a.t1)>0?num(a.t1):val(a)/Math.max(1,TOT())*100,cap:0,share:0,need:0,alloc:0}});
+  const trig=rows.filter(r=>r.lv.cur&&num(r.lv.cur.part)>0),W=trig.reduce((s,r)=>s+r.w,0);
+  for(const r of trig){r.share=W?r.w/W:0;r.cap=num(r.lv.cur.part)/100*R0*r.share;r.need=Math.max(0,r.cap-r.dep)}
   let left=R;rows.filter(r=>r.need>0).sort((x,y)=>num(y.lv.cur.part)-num(x.lv.cur.part)||(x.g.dd+x.lv.cur.t/100)-(y.g.dd+y.lv.cur.t/100)).forEach(r=>{r.alloc=Math.min(r.need,left);left-=r.alloc});
   return{R,R0,D,left,rows:rows.sort((x,y)=>(x.g?.dd??0)-(y.g?.dd??0))};
 }
@@ -704,10 +710,10 @@ function renderDd(){
   $('#ddH').textContent=buy.length?'À investir maintenant sur baisse : '+E(buy.reduce((s,r)=>s+r.alloc,0))+' sur '+buy.length+(buy.length>1?' lignes':' ligne'):'Aucun achat sur baisse à faire maintenant';
   $('#ddLede').textContent='Baisse mesurée depuis le plus haut des 6 derniers mois, avec ton échelle d\'achat.';
   $('#resK').innerHTML=[['Réserve disponible',E(rp.R),'hl'],['Déjà investi sur baisse (6 mois)',E(rp.D),''],['Proposé maintenant',E(rp.R-rp.left),''],['Réserve restante après',E(rp.left),'']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
-  $('#dd').innerHTML=rp.rows.length?rp.rows.map(({a,g,lv,dep,cap,alloc})=>{const cur=lv.cur,cls=!cur?'':cur.part>=100?'red':cur.part>0?'hot':'warn',nx=lv.next;
-  return`<div class="row" style="cursor:default;flex-wrap:wrap"><span class="t"><b>${esc(a.name)}</b><span>${esc(E(g?.p,2))} · haut 6 m ${esc(E(g?.hi,2))}${num(a.seuil)>0?' · seuil −'+esc(num(a.seuil))+' %':''}</span></span><span class="v"><b class="${C(g?.dd)}">${esc(P(g?.dd))}</b><span class="badge ${cls}">${esc(cur?cur.sig:'OK')}</span></span>${alloc||dep||cap?`<div style="flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sl)"><span>${cap?'Plafond '+esc(E(cap)):''}${dep?' · déjà '+esc(E(dep)):''}${nx&&g?' · palier suivant '+esc(E(g.hi*(1-nx.t/100),2)):''}</span>${alloc?`<button class="btn sm" style="white-space:nowrap" data-act="buyDip" data-id="${esc(a.id)}" data-amt="${Math.round(alloc)}" data-pal="${esc(cur.t)}">Investir ${esc(E(alloc))}</button>`:''}</div>`:''}</div>`}).join(''):'<p class="mut">Aucune ligne cotée.</p>';
-  const L=(C_().ladder||DEFLAD).slice().sort((x,y)=>num(x.t)-num(y.t));
-  $('#ladder').innerHTML=L.map(r=>`<div style="border-color:${num(r.part)>=100?'var(--neg)':num(r.part)>0?'var(--yel)':'var(--ln)'}"><b>−${esc(num(r.t))} %</b>${esc(r.sig)}<br><span class="mut">${esc(r.act)}${num(r.part)>0?' · '+esc(E(rp.R0*num(r.part)/100)):''}</span></div>`).join('');
+  $('#dd').innerHTML=rp.rows.length?rp.rows.map(({a,g,lv,dep,cap,alloc,share})=>{const cur=lv.cur,cls=!cur?'':cur.part>=100?'red':cur.part>0?'hot':'warn',nx=lv.next;
+  return`<div class="row" style="cursor:default;flex-wrap:wrap"><span class="t"><b>${esc(a.name)}</b><span>${esc(E(g?.p,2))} · haut 6 m ${esc(E(g?.hi,2))}${isCrypto(a)?' · échelle crypto':''}${num(a.seuil)>0?' · seuil −'+esc(num(a.seuil))+' %':''}</span></span><span class="v"><b class="${C(g?.dd)}">${esc(P(g?.dd))}</b><span class="badge ${cls}">${esc(cur?cur.sig:'OK')}</span></span>${alloc||dep||cap?`<div style="flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sl)"><span>${cap?'Plafond '+esc(E(cap))+' ('+esc(Pu(share,0))+' du palier, selon ta cible)':''}${dep?' · déjà '+esc(E(dep)):''}${nx&&g?' · palier suivant '+esc(E(g.hi*(1-nx.t/100),2)):''}</span>${alloc?`<button class="btn sm" style="white-space:nowrap" data-act="buyDip" data-id="${esc(a.id)}" data-amt="${Math.round(alloc)}" data-pal="${esc(cur.t)}">Investir ${esc(E(alloc))}</button>`:''}</div>`:''}</div>`}).join(''):'<p class="mut">Aucune ligne cotée.</p>';
+  const lad=L=>L.slice().sort((x,y)=>num(x.t)-num(y.t)).map(r=>`<div style="border-color:${num(r.part)>=100?'var(--neg)':num(r.part)>0?'var(--yel)':'var(--ln)'}"><b>−${esc(num(r.t))} %</b>${esc(r.sig)}<br><span class="mut">${esc(r.act)}${num(r.part)>0?' · '+esc(E(rp.R0*num(r.part)/100)):''}</span></div>`).join('');
+  $('#ladder').innerHTML='<p class="lh">Bourse</p><div class="ladder" style="margin-top:6px">'+lad(C_().ladder||DEFLAD)+'</div><p class="lh">Crypto</p><div class="ladder" style="margin-top:6px">'+lad(C_().ladderCrypto||DEFLADC)+'</div>';
 }
 function renderShock(){
   const T=TOT(),cls=[...new Set(assets.map(a=>key(a,'cls')))];
@@ -790,12 +796,13 @@ function renderHome(){
   const top=dr.slice(0,6),rest=dr.slice(6).reduce((s,r)=>s+r.real,0);
   $('#hDonL').innerHTML=top.map((r,i)=>`<div><span><i style="background:${colOf(i)}"></i>${esc(r.k)}</span><b class="num">${esc(Pu(r.real,0))}</b></div>`).join('')+(rest>0?`<div><span><i style="background:var(--cd)"></i>Autres</span><b class="num">${esc(Pu(rest,0))}</b></div>`:'');
 }
-let draftLad=null,draftTax=null,draftFlows=[],draftCol={};
-function renderCfg(){const c=C_();draftLad=clone(c.ladder||DEFLAD);draftTax={...(c.tax||{})};for(const p of new Set(assets.map(a=>String(a.plan||'').trim()).filter(Boolean)))if(draftTax[p]==null)draftTax[p]=31.4;
+let draftLadC=null,draftLad=null,draftTax=null,draftFlows=[],draftCol={};
+function renderCfg(){const c=C_();draftLad=clone(c.ladder||DEFLAD);draftLadC=clone(c.ladderCrypto||DEFLADC);draftTax={...(c.tax||{})};for(const p of new Set(assets.map(a=>String(a.plan||'').trim()).filter(Boolean)))if(draftTax[p]==null)draftTax[p]=31.4;
   $('#cGoal').value=num(c.goal);$('#cYear').value=num(c.goalYear);$('#cGrow').value=num(c.grow);$('#cBud').value=num(c.budget);$('#cDay').value=num(c.dcaDay)||1;$('#cTol').value=num(c.tol);$('#cRes').value=num(c.reserve);const ent=assets.filter(isEntry);$('#cSrc').innerHTML=ent.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')+'<option value="auto">Compte d\'entrée de la même plateforme</option><option value="none">Aucun (argent extérieur)</option>';$('#cSrc').value=c.dcaSrc||(ent[0]||{}).id||'none';drawLad();draftFlows=clone(c.flows||[]);drawFlows();draftCol={...(c.platCol||{})};const pl=[...new Set(assets.map(a=>key(a,'plat')))].sort();$('#colRows').innerHTML=pl.map(k=>{const v=draftCol[k]||brandOf(k)||'#cccccc';return`<div class="trow"><span><span class="av" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:9px;vertical-align:middle;margin-right:8px;background:${avCol(k)}">${esc(ini(k))}</span>${esc(k)}</span><input type="color" aria-label="Couleur ${esc(k)}" data-col="${esc(k)}" value="${esc(/^#[0-9a-f]{6}$/i.test(v)?v:'#cccccc')}" style="min-height:36px;padding:2px;width:64px"></div>`}).join('');
   $('#taxRows').innerHTML=Object.keys(draftTax).sort().map(p=>`<div class="trow"><span>${esc(p)}</span><input type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="Imposition ${esc(p)}" data-tax="${esc(p)}" value="${esc(num(draftTax[p]))}"></div>`).join('')}
 function drawFlows(){$('#flowRows').innerHTML=draftFlows.map((f,i)=>`<div class="frow"><input aria-label="Libellé" data-fi="${i}" data-k="label" value="${esc(f.label)}"><input aria-label="Mois" type="month" data-fi="${i}" data-k="month" value="${esc(f.month)}"><input class="fa" aria-label="Montant" type="number" step="100" inputmode="decimal" data-fi="${i}" data-k="amount" value="${esc(num(f.amount))}"><button type="button" class="x" data-act="rmFlow" data-i="${i}" aria-label="Retirer cet apport">×</button></div>`).join('')}
-function drawLad(){$('#ladRows').innerHTML=draftLad.map((r,i)=>`<div class="lrow"><input aria-label="Baisse en %" type="number" min="0" step="1" data-li="${i}" data-k="t" value="${esc(num(r.t))}"><input aria-label="Signal" data-li="${i}" data-k="sig" value="${esc(r.sig)}"><input class="la" aria-label="Action" data-li="${i}" data-k="act" value="${esc(r.act)}"><input aria-label="Part de la réserve en %" type="number" min="0" max="100" step="5" data-li="${i}" data-k="part" value="${esc(num(r.part))}"><button type="button" class="x" data-act="rmLad" data-i="${i}" aria-label="Retirer ce palier">×</button></div>`).join('')}
+function drawLad(){drawLadOne('#ladRows',draftLad,'');drawLadOne('#ladRowsC',draftLadC,'C')}
+function drawLadOne(sel,arr,sfx){$(sel).innerHTML=arr.map((r,i)=>`<div class="lrow"><input aria-label="Baisse en %" type="number" min="0" step="1" data-li="${i}" data-k="t" value="${esc(num(r.t))}"><input aria-label="Signal" data-li="${i}" data-k="sig" value="${esc(r.sig)}"><input class="la" aria-label="Action" data-li="${i}" data-k="act" value="${esc(r.act)}"><input aria-label="Part de la réserve en %" type="number" min="0" max="100" step="5" data-li="${i}" data-k="part" value="${esc(num(r.part))}"><button type="button" class="x" data-act="rmLad${sfx}" data-i="${i}" aria-label="Retirer ce palier">×</button></div>`).join('')}
 
 /* ---------- stockage : dépôt GitHub privé ---------- */
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -946,11 +953,14 @@ document.addEventListener('click',async e=>{
   else if(act==='rmFlow'){draftFlows.splice(+b.dataset.i,1);drawFlows()}
   else if(act==='addLad'){draftLad.push({t:30,sig:'Nouveau palier',act:'',part:100});drawLad()}
   else if(act==='rmLad'){draftLad.splice(+b.dataset.i,1);drawLad()}
+  else if(act==='addLadC'){draftLadC.push({t:70,sig:'Nouveau palier',act:'',part:100});drawLad()}
+  else if(act==='rmLadC'){draftLadC.splice(+b.dataset.i,1);drawLad()}
   else if(act==='runNow'){try{await ghApi('/actions/workflows/cours.yml/dispatches',{method:'POST',body:JSON.stringify({ref:GH.b})});$('#copyMsg').textContent='Lancé : rechargement automatique dans 2 minutes.';setTimeout(()=>reload(true),90000);setTimeout(()=>reload(true),150000)}catch(err){$('#copyMsg').textContent='Lancement impossible ('+(err.code||'erreur')+') : vérifie que le jeton a le droit « Actions : lecture et écriture ».'}}
   else if(act==='setup')openSetup();
   else if(act==='logout'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer';return}try{localStorage.removeItem('pf-gh');localStorage.removeItem('pf-cache')}catch(e){}location.reload()}
   else if(act==='retry'){flush()}
 });
+$('#ladRowsC').addEventListener('input',e=>{const i=e.target.dataset.li;if(i==null)return;const k=e.target.dataset.k;draftLadC[+i][k]=(k==='t'||k==='part')?+e.target.value:e.target.value});
 $('#ladRows').addEventListener('input',e=>{const i=e.target.dataset.li;if(i==null)return;const k=e.target.dataset.k;draftLad[+i][k]=(k==='t'||k==='part')?+e.target.value:e.target.value});
 $('#flowRows').addEventListener('input',e=>{const i=e.target.dataset.fi;if(i==null)return;const k=e.target.dataset.k;draftFlows[+i][k]=k==='amount'?+e.target.value:e.target.value});
 $('#colRows').addEventListener('input',e=>{const k=e.target.dataset.col;if(k!=null)draftCol[k]=e.target.value});
@@ -959,7 +969,7 @@ for(const[id,k]of[['fiInc','income'],['fiInf','infl'],['fiTax','tax']])$('#'+id)
 $('#shIn').addEventListener('input',e=>{const k=e.target.dataset.cls;if(k==null)return;shock[k]=+e.target.value;document.querySelectorAll('#preSeg button').forEach(x=>x.setAttribute('aria-pressed','false'));renderShock()});
 $('#cfgForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const c={...(cfg?clone(cfg):{}),goal:+$('#cGoal').value||0,goalYear:+$('#cYear').value||2034,grow:+$('#cGrow').value||0,budget:+$('#cBud').value||0,dcaDay:Math.min(28,Math.max(1,+$('#cDay').value||1)),tol:+$('#cTol').value||0,reserve:+$('#cRes').value||0,dcaSrc:$('#cSrc').value,tax:{...draftTax},platCol:{...draftCol},flows:draftFlows.filter(f=>f.month).map(f=>({label:String(f.label||'').trim()||'Apport',month:f.month,amount:num(f.amount)})).sort((x,y)=>x.month<y.month?-1:1),ladder:draftLad.map(r=>({t:num(r.t),sig:String(r.sig||'').trim(),act:String(r.act||'').trim(),part:Math.min(100,Math.max(0,num(r.part)))})).sort((x,y)=>x.t-y.t)};
+  const c={...(cfg?clone(cfg):{}),goal:+$('#cGoal').value||0,goalYear:+$('#cYear').value||2034,grow:+$('#cGrow').value||0,budget:+$('#cBud').value||0,dcaDay:Math.min(28,Math.max(1,+$('#cDay').value||1)),tol:+$('#cTol').value||0,reserve:+$('#cRes').value||0,dcaSrc:$('#cSrc').value,tax:{...draftTax},platCol:{...draftCol},flows:draftFlows.filter(f=>f.month).map(f=>({label:String(f.label||'').trim()||'Apport',month:f.month,amount:num(f.amount)})).sort((x,y)=>x.month<y.month?-1:1),ladder:draftLad.map(r=>({t:num(r.t),sig:String(r.sig||'').trim(),act:String(r.act||'').trim(),part:Math.min(100,Math.max(0,num(r.part)))})).sort((x,y)=>x.t-y.t),ladderCrypto:draftLadC.map(r=>({t:num(r.t),sig:String(r.sig||'').trim(),act:String(r.act||'').trim(),part:Math.min(100,Math.max(0,num(r.part)))})).sort((x,y)=>x.t-y.t)};
   try{await saveCfg(c);document.activeElement.blur();msg('#cfgMsg','Réglages enregistrés.');render()}catch(err){$('#cfgMsg').textContent='Enregistrement impossible ('+(err&&err.code||'erreur')+').'}
 });
 document.addEventListener('change',async e=>{
