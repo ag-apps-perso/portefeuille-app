@@ -142,6 +142,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   .card{padding:10px 14px}
 }
 #lines.scroll{grid-template-rows:minmax(0,1fr)}#lines.scroll .lcol{overflow:auto;min-height:0;scrollbar-width:thin;padding-right:4px}#lines.scroll .lcol>.card{flex:0 0 auto}
+.imgrp{margin-bottom:6px}.row.isub{padding:2px 0 2px 14px!important;border:0!important;font-size:12.5px;color:var(--sl)}.row.isub .t span,.row.isub .v span{font-size:12.5px;color:var(--sl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <style>
 @media(min-width:1000px) and (min-height:520px){
@@ -984,7 +985,8 @@ const chgYear=b=>(b.charges||[]).reduce((s,c)=>s+num(c.amount)*(12/(FREQ[c.f]||1
 /* Montants prévus par mois (pour le Budget) */
 function immoMonthly(I,ym,exact){I=I||immoOf();ym=ym||ymNow();const mm=+ym.slice(5,7);let rent=0,out=0,tax=0;const lines=[];
   for(const b of I.biens){if(!bienActive(b,ym))continue;const rr=rentOf(b,I),r=rr.r,mg=r*num(b.mgmt)/100,chs=exact?(b.charges||[]).map(c=>({l:c.label,a:itemAt(c,mm)})).filter(c=>c.a):[],ch=exact?chs.reduce((s,c)=>s+c.a,0):chgYear(b)/12,lp=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ym).pay,0);
-    const t=immoTax(b,+ym.slice(0,4),I,true)/12;rent+=r;out+=mg+ch+lp+t;tax+=t;lines.push({b,r,mg,ch,chs,lp,t,src:rr.src})}
+    const t=immoTax(b,+ym.slice(0,4),I,true)/12;rent+=r;out+=mg+ch+lp+t;tax+=t;const det=[];let ins=0;(b.loans||[]).forEach(L=>{const la=loanAt(L,ym);if(la.pay>0){det.push({l:L.name||'Prêt',a:la.pay-num(L.ins)});ins+=num(L.ins)}});if(ins)det.push({l:'Assurance emprunteur',a:ins});(exact?chs:(b.charges||[]).map(c=>({l:(c.label||'Charge')+(c.f==='y'?' ('+E(num(c.amount))+' en '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][moOf(c)-1]+')':c.f==='q'?' ('+E(num(c.amount))+' / trim.)':''),a:num(c.amount)*(12/(FREQ[c.f]||12))/12}))).forEach(c=>{if(c.a)det.push({l:c.l||'Charge',a:c.a})});if(mg)det.push({l:'Frais de gestion',a:mg});if(t)det.push({l:'Impôt + prélèvements sociaux',a:t});
+    lines.push({b,r,mg,ch,chs,lp,t,det,src:rr.src})}
   const pe=pinelEff(I);const pin=pe.eff/12;return{rent,out:out-pin,tax:tax-pin,pin,pe,lines}}
 /* Impôt sur le revenu estimé (hors prélèvements sociaux) : PAS sur salaires + TMI × revenus locatifs imposables. La réduction Pinel ne peut pas dépasser cet impôt (l'excédent est perdu). */
 function pinelEff(I){I=I||immoOf();const y=new Date().getFullYear(),th=num(I.pinel);let ir=0;try{const pc=payCalc(budOf().pay);if(pc.on)ir+=pc.tax}catch(e){}
@@ -1069,7 +1071,7 @@ function drawPay(t){const pc=t.pc,au=!!budDraft.pay.trAuto;document.querySelecto
   $('#payT').innerHTML='<thead><tr><th>Mois</th><th>Brut</th><th>Net avant impôt</th><th>Impôt</th><th>Net versé</th><th>Épargne du mois</th><th></th></tr></thead><tbody>'+pc.M.map((x,i)=>`<tr><td>${mo[i]}</td><td>${esc(E(x.br))}</td><td>${esc(E(x.net))}</td><td>${esc(E(x.tax))}</td><td><b>${esc(E(x.cash))}</b></td><td class="${sav[i]<0?'neg':'pos'}">${esc(Es(sav[i]))}</td><td class="mut">${esc(x.extra.join(', '))}</td></tr>`).join('')+`</tbody><tfoot><tr><td>Année</td><td>${esc(E(pc.brut))}</td><td>${esc(E(pc.M.reduce((s,x)=>s+x.net,0)))}</td><td>${esc(E(pc.tax))}</td><td>${esc(E(pc.cash))}</td><td>${esc(Es(sav.reduce((a,b)=>a+b,0)))}</td><td></td></tr></tfoot>`}
 function drawImmoAuto(t){const im=t.im,row=(a,b,c)=>`<div class="row" style="padding:4px 0 8px"><span class="t"><b>${esc(a)}</b><span>${esc(b)}</span></span><span class="v"><b>${esc(E(c))}</b><span class="mut">par mois</span></span></div>`;
   $('#bInAuto').insertAdjacentHTML('beforeend',im.lines.filter(l=>l.r).map(l=>row('Loyer · '+l.b.name,l.src==='prévu'?'Module Immobilier, vacance déduite':'Module Immobilier, '+l.src,l.r)).join('')+(im.pin?row('Réduction Pinel','60 % en janvier, solde en juillet (moyenne)',im.pin):''));
-  $('#bFixAuto').innerHTML=im.lines.map(l=>row(l.b.name,'Prêts '+E(l.lp)+' · charges '+E(l.ch+l.mg)+' · impôt '+E(l.t),l.lp+l.ch+l.mg+l.t)).join('')}
+  $('#bFixAuto').innerHTML=im.lines.map(l=>`<div class="imgrp">`+row(l.b.name,'Module Immobilier',l.lp+l.ch+l.mg+l.t)+(l.det||[]).map(d=>`<div class="row isub"><span class="t"><span>${esc(d.l)}</span></span><span class="v"><span>${esc(E(d.a))}</span></span></div>`).join('')+`</div>`).join('')}
 function primeParts(pc){if(!pc||!pc.on)return Array(12).fill(0);const B=pc.M.filter(x=>!x.extra.length).map(x=>x.cash),base=B.length?B.reduce((a,b)=>a+b,0)/B.length:0;return pc.M.map(x=>x.extra.length?Math.max(0,x.cash-base):0)}
 function cashPlan(b){b=b||budOf();const pc=payCalc(b.pay),au=C_().dcaAuto,now=ymNow(),R=[];let cash=cashTotal();const c0=cash,bs=budSum(b),min=Math.max(0,bs.months*bs.out);
   for(let k=1;k<=12;k++){const ym=ymAdd(now,k),m=+ym.slice(5,7),im=immoMonthly(null,ym,true);
@@ -1078,7 +1080,7 @@ function cashPlan(b){b=b||budOf();const pc=payCalc(b.pay),au=C_().dcaAuto,now=ym
     const pin=pinelEff().eff,pinM=m===1?pin*.6:m===7?pin*.4:0,imOut=im.out+im.pin,rev=sal+oth+im.rent+pinM,dep=fix+vr+imOut,sav=rev-dep-dca-pp;cash+=sav;
     const inc=[];if(pc.on){inc.push({l:'Salaire',s:pc.M[m-1].extra.length?'avec '+pc.M[m-1].extra.join(', '):'net versé',a:pc.M[m-1].cash,ic:'💼',c:'#4cc38a'});if(pc.M[m-1].ep)inc.push({l:'Épargne salariale',s:'abondement employeur'+(pc.M[m-1].extra.includes('intéressement')?' + intéressement':'')+', versé sur le PERCO / PEE',a:pc.M[m-1].ep,ic:'🎁',c:'#4cc38a'})}
     b.items.filter(i=>i.k==='in').forEach(i=>{const a=itemAt(i,m);if(a)inc.push({l:i.label,s:'revenu',a,ic:'＋',c:'#4cc38a'})});im.lines.forEach(l=>{if(l.r)inc.push({l:'Loyer · '+l.b.name,s:l.src==='prévu'?'loyer prévu':'moyenne encaissée',a:l.r,ic:'⌂',c:'#4cc38a'})});if(pinM)inc.push({l:'Réduction Pinel',s:m===1?'avance de 60 %':'solde',a:pinM,ic:'↩',c:'#4cc38a'});
-    const out=[];b.items.filter(i=>i.k==='fix').forEach(i=>{const a=itemAt(i,m);if(a)out.push({g:'fix',l:i.label,a})});b.items.filter(i=>i.k==='var').forEach(i=>{const a=itemAt(i,m);if(a)out.push({g:'var',l:i.label,a})});im.lines.forEach(l=>{const a=l.lp+l.ch+l.mg+l.t;if(a)out.push({g:'immo',l:l.b.name,s:'prêts '+E(l.lp)+(l.chs&&l.chs.length?l.chs.map(c=>' · '+String(c.l||'charge').toLowerCase()+' '+E(c.a)).join(''):'')+(l.mg?' · gestion '+E(l.mg):'')+(l.t?' · impôt '+E(l.t):''),a})});
+    const out=[];b.items.filter(i=>i.k==='fix').forEach(i=>{const a=itemAt(i,m);if(a)out.push({g:'fix',l:i.label,a})});b.items.filter(i=>i.k==='var').forEach(i=>{const a=itemAt(i,m);if(a)out.push({g:'var',l:i.label,a})});im.lines.forEach(l=>{const a=l.lp+l.ch+l.mg+l.t;if(a)out.push({g:'immo',l:l.b.name,s:(l.det||[]).map(d=>d.l+' '+E(d.a)).join(' · '),a})});
     if(dca)out.push({g:'ep',l:'DCA',s:'virements programmés, dont ton versement PERCO',a:dca});const epS=pc.on?pc.M[m-1].ep:0;if(epS)out.push({g:'ep',l:'Épargne salariale',s:'placée directement par l\'employeur',a:epS});if(pp)out.push({g:'ep',l:'Primes placées',s:'13e mois, primes',a:pp});
     R.push({ym,m,sal,oth,rent:im.rent,pinM,rev,dep,dca,pp,ep:epS,sav,cash,low:cash<min,inc,out})}
   return{R,c0,min}}
@@ -1164,7 +1166,7 @@ async function flush(){
 }
 async function reload(force){
   if(!GH||pend.length||flushing)return;if(!force&&Date.now()-lastLoad<60000)return;
-  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.12j · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
+  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.12k · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
   catch(e){loaded=true;if(e.code===401||e.code===403)setSync('Jeton refusé ('+e.code+') : il a peut-être expiré. Modifie la connexion.',false);else if(e.code===404)setSync('data.json introuvable dans '+GH.o+'/'+GH.r+' (404) : vérifie le dépôt et la branche, et que le jeton y a accès.');else setSync('Hors ligne : affichage des dernières données enregistrées sur ce téléphone.');render()}
 }
 const put=(col,obj)=>{const{id,...body}=obj;const b=clone(body);return mutate(d=>{d[col][id]=clone(b)})};
