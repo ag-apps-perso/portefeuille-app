@@ -129,6 +129,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-accueil .c-rend .kpis{grid-template-columns:1fr 1fr}
   #p-accueil .c-rend .kpis div{padding:8px 10px}#p-accueil .c-rend .kpis b{font-size:16px}
 }
+@media(min-width:1000px) and (max-height:860px){#p-budget:not([hidden]){row-gap:8px!important}#p-budget .card{padding:10px 12px}#p-budget[data-bt=edit] .card .row{padding:3px 0}#p-budget .bmon .row{padding:3px 0}}
 </style>
 <style>
 @media(min-width:1000px) and (min-height:520px){
@@ -326,6 +327,42 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
 @media(min-width:1000px){#p-budget:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}#p-budget>.card.bt-sum,#p-budget>.card.pay,#p-budget>.card.cashf,#p-budget>.bact,#p-budget>.btabs{grid-column:1/-1}#p-budget>.card.bt-edit:first-of-type{grid-column:1/-1}}
 #p-budget .btabs{width:max-content;max-width:100%;overflow:auto}
 @media(min-width:1000px){.page>.back{display:none}#p-budget>h1{grid-column:1/2;align-self:center}#p-budget>.btabs{grid-column:2/-1;justify-self:end;align-self:center}#p-budget:not([hidden]){row-gap:14px}}
+@media(min-width:1000px) and (min-height:520px){
+  #p-budget [hidden]{display:none!important}#p-budget>.card,#p-budget>.cashf,#p-budget>.pay{align-self:stretch!important;min-height:0}#p-budget>.btabs{flex-wrap:nowrap;overflow-x:auto}#p-budget>.btabs button{padding:6px 10px;white-space:nowrap}
+  #p-budget:not([hidden]){height:max(600px,calc(100vh - 98px));align-content:stretch;grid-auto-rows:auto}
+  /* Vue du mois */
+  #p-budget[data-bt=sum]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto}
+  #p-budget .bmon{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;min-height:0;overflow:hidden;margin:0;padding:14px 18px}
+  #p-budget .bmon .mnav{grid-column:1;align-self:center;margin:0 0 12px}#p-budget .bmon .mnav h2{font-size:18px}
+  #p-budget .bmon .mtiles{grid-column:2;margin:0 0 12px}#p-budget .bmon .mtiles div{padding:9px 12px}#p-budget .bmon .mtiles b{font-size:20px}
+  #p-budget .bmon .mcols{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);min-height:0}
+  #p-budget .bmon .mcols>div{min-height:0;overflow:auto;scrollbar-width:thin;padding-right:6px}
+  #p-budget .bmon .mcols>div:last-child{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;overflow:hidden}
+  #p-budget .bmon .mcols>div:last-child>.lh{grid-column:1/-1}
+  #p-budget .bmon .mdonut{flex-direction:column;align-items:flex-start;margin:0}
+  #p-budget .bmon #bMonOut{overflow:auto;scrollbar-width:thin;min-height:0;padding-right:6px}
+  #p-budget .bmon .mrow{padding:5px 0}#p-budget .bmon .mrow .ic{width:28px;height:28px;font-size:13px}#p-budget .bmon .mgrp{margin:6px 0 0}
+  #p-budget .bmon .lh{margin:0 0 4px}
+  #p-budget[data-bt=sum]>.card.bt-sum:not(.bmon){margin:0;padding:12px 18px}#p-budget[data-bt=sum] #bK{grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0}#p-budget[data-bt=sum] #bH{margin:0}
+  /* Trésorerie */
+  #p-budget[data-bt=mon]:not([hidden]){grid-template-rows:auto minmax(0,1fr)}
+  #p-budget .cashf{display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:0}#p-budget .cashf #cfSvg{flex:1 1 0;min-height:160px;height:auto!important}#p-budget .cashf details[open]{max-height:40%;overflow:auto}
+  /* Revenus et dépenses */
+  #p-budget[data-bt=edit]:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto minmax(0,1fr) auto}#p-budget[data-bt=edit] .brow{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr) 32px;gap:4px}#p-budget[data-bt=edit] .brow>:first-child{grid-column:1/-1}#p-budget[data-bt=edit] .brow>select:nth-of-type(2){grid-column:3}#p-budget[data-bt=edit] .brow>:last-child{grid-column:4;grid-row:2}#p-budget[data-bt=edit] .brow{margin-bottom:10px!important}#p-budget[data-bt=edit] .card .row .t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  #p-budget[data-bt=edit]>.card.bt-edit{margin:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:12px 16px}
+  #p-budget[data-bt=edit]>.card.bt-edit:nth-of-type(6){grid-column:1;grid-row:2}
+  #p-budget[data-bt=edit]>.card.bt-edit:nth-of-type(7){grid-column:1;grid-row:3}
+  #p-budget[data-bt=edit]>.card.bt-edit:nth-of-type(8){grid-column:2;grid-row:2/4}
+  #p-budget[data-bt=edit]>.card.bt-edit:nth-of-type(9){grid-column:3;grid-row:2/4}
+  #p-budget[data-bt=edit]>.bact,#p-budget[data-bt=sal]>.bact{grid-column:1/-1;display:flex;align-items:center;gap:14px}#p-budget .bact .btn{max-width:360px}
+  #p-budget[data-bt=edit] .brow{margin-bottom:4px}#p-budget[data-bt=edit] .brow input,#p-budget[data-bt=edit] .brow select{min-height:32px;padding-top:2px;padding-bottom:2px;font-size:13.5px}
+  #p-budget[data-bt=edit] .grid2{grid-template-columns:1fr 1fr;gap:8px}
+  /* Salaire */
+  #p-budget[data-bt=sal]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto}
+  #p-budget .pay{margin:0;min-height:0;contain:size;overflow:auto;scrollbar-width:thin;padding:12px 16px}
+  #p-budget .pay .paygrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#p-budget .pay .paygrid fieldset{padding:6px 10px 0}#p-budget .pay .f{margin-bottom:4px;font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:6px;line-height:1.2}#p-budget .pay .paygrid{display:block!important;columns:4;column-gap:10px}#p-budget .pay .paygrid fieldset{break-inside:avoid;margin:0 0 8px;display:block}#p-budget .pay .paygrid fieldset:last-child{grid-column:auto}#p-budget .pay .trauto p{grid-column:1/-1;font-size:11px}#p-budget .pay .f input,#p-budget .pay .f select{min-height:32px;padding-top:2px;padding-bottom:2px}#p-budget .pay .f small{display:none}#p-budget .pay .chk{margin:2px 0 6px;font-size:12.5px}
+  #p-budget .pay .pmonths{height:110px;margin:8px 0 2px}#p-budget .pay #payK{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
 @media(min-width:1000px){#p-budget[data-bt=edit]:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#p-budget[data-bt=edit]>.card.bt-edit:first-of-type{grid-column:auto}}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.mnav h2{margin:0;font-size:20px;text-transform:capitalize}
 .mtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.mtiles div{border-radius:16px;padding:12px 14px;background:var(--cd)}.mtiles b{display:block;font-size:22px;letter-spacing:-.02em}.mtiles span{font-size:12px;color:var(--sl)}.mtiles .hl{background:var(--yel);color:#101418}.mtiles .hl span{color:#101418;opacity:.7}
