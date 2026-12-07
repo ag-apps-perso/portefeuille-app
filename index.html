@@ -347,11 +347,11 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
   #p-budget .bmon{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;min-height:0;overflow:hidden;margin:0;padding:14px 18px}
   #p-budget .bmon .mnav{grid-column:1;align-self:center;margin:0 0 12px}#p-budget .bmon .mnav h2{font-size:18px}
   #p-budget .bmon .mtiles{grid-column:2;margin:0 0 12px}#p-budget .bmon .mtiles div{padding:9px 12px}#p-budget .bmon .mtiles b{font-size:20px}
-  #p-budget .bmon .mcols{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);min-height:0}
+  #p-budget .bmon .mcols{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);min-height:0}
   #p-budget .bmon .mcols>div{min-height:0;overflow:auto;scrollbar-width:thin;padding-right:6px}
-  #p-budget .bmon .mcols>div:last-child{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;overflow:hidden}
+  #p-budget .bmon .mcols>div:last-child{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;overflow:hidden}
   #p-budget .bmon .mcols>div:last-child>.lh{grid-column:1/-1}
-  #p-budget .bmon .mdonut{flex-direction:column;align-items:flex-start;margin:0}
+  #p-budget .bmon .mdonut{flex-direction:column;align-items:center;justify-content:center;margin:0;min-height:0;gap:14px}#p-budget .bmon .mdonut svg{width:min(100%,280px,max(90px,calc(100vh - 560px)));height:auto;aspect-ratio:1}#p-budget .bmon .mdonut .bleg{display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));gap:6px 16px!important}
   #p-budget .bmon #bMonOut{overflow:auto;scrollbar-width:thin;min-height:0;padding-right:6px}
   #p-budget .bmon .mrow{padding:5px 0}#p-budget .bmon .mrow .ic{width:28px;height:28px;font-size:13px}#p-budget .bmon .mgrp{margin:6px 0 0}
   #p-budget .bmon .lh{margin:0 0 4px}
@@ -1164,7 +1164,7 @@ async function flush(){
 }
 async function reload(force){
   if(!GH||pend.length||flushing)return;if(!force&&Date.now()-lastLoad<60000)return;
-  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.12d · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
+  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.12e · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
   catch(e){loaded=true;if(e.code===401||e.code===403)setSync('Jeton refusé ('+e.code+') : il a peut-être expiré. Modifie la connexion.',false);else if(e.code===404)setSync('data.json introuvable dans '+GH.o+'/'+GH.r+' (404) : vérifie le dépôt et la branche, et que le jeton y a accès.');else setSync('Hors ligne : affichage des dernières données enregistrées sur ce téléphone.');render()}
 }
 const put=(col,obj)=>{const{id,...body}=obj;const b=clone(body);return mutate(d=>{d[col][id]=clone(b)})};
