@@ -912,16 +912,17 @@ function loanSched(L){const crd=num(L.crd),r=num(L.rate)/1200,d0=String(L.date||
   return{pay,rows:pre.concat(rows),n,orig:c}}
 function loanAt(L,ym){const S=loanSched(L);const row=S.rows.find(x=>x.ym===ym);if(row)return{pay:S.pay+num(L.ins),crd:row.crd,it:row.it,cap:row.cap};const last=S.rows[S.rows.length-1];if(last&&ym>last.ym)return{pay:0,crd:0,it:0,cap:0};return{pay:S.pay+num(L.ins),crd:num(L.crd),it:0,cap:0}}
 function loanYear(L,y){const S=loanSched(L),R=S.rows.filter(x=>x.ym.startsWith(y+'-'));return{it:R.reduce((s,x)=>s+x.it,0),cap:R.reduce((s,x)=>s+x.cap,0),ins:R.length*num(L.ins),pay:R.length*S.pay,crd:R.length?R[R.length-1].crd:NaN}}
+function rentOf(b,I){if(num(b.rent)>0)return{r:num(b.rent)*(12-num(b.vac))/12,src:'prévu'};const now=ymNow();let S=0,n=0;for(let k=1;k<=12;k++){const ym=ymAdd(now,-k),R=(((I||immoOf()).real||{})[ym.slice(0,4)]||{})[b.id];const v=R&&Array.isArray(R.m)?R.m[+ym.slice(5,7)-1]:null;if(v!=null&&v!==''){S+=num(v);n++}}return{r:n?S/n:0,src:n?'moyenne des '+n+' derniers mois encaissés':'',n}}
 const bienActive=(b,ym)=>!b.sale||ym<String(b.sale).slice(0,7);
 const chgYear=b=>(b.charges||[]).reduce((s,c)=>s+num(c.amount)*(12/(FREQ[c.f]||12)),0);
 /* Montants prévus par mois (pour le Budget) */
 function immoMonthly(I,ym){I=I||immoOf();ym=ym||ymNow();let rent=0,out=0,tax=0;const lines=[];
-  for(const b of I.biens){if(!bienActive(b,ym))continue;const occ=(12-num(b.vac))/12,r=num(b.rent)*occ,mg=r*num(b.mgmt)/100,ch=chgYear(b)/12,lp=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ym).pay,0);
-    const t=immoTax(b,+ym.slice(0,4),I,true)/12;rent+=r;out+=mg+ch+lp+t;tax+=t;lines.push({b,r,mg,ch,lp,t})}
+  for(const b of I.biens){if(!bienActive(b,ym))continue;const rr=rentOf(b,I),r=rr.r,mg=r*num(b.mgmt)/100,ch=chgYear(b)/12,lp=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ym).pay,0);
+    const t=immoTax(b,+ym.slice(0,4),I,true)/12;rent+=r;out+=mg+ch+lp+t;tax+=t;lines.push({b,r,mg,ch,lp,t,src:rr.src})}
   const pin=num(I.pinel)/12;return{rent,out:out-pin,tax:tax-pin,pin,lines}}
 /* Année réelle d'un bien : loyers encaissés saisis (ou prévus si vides) */
 function bienYear(b,y,I,prev){I=I||immoOf();const R=((I.real||{})[y]||{})[b.id]||{},m=Array.isArray(R.m)?R.m:[];let enc=0,saisis=0;
-  for(let i=0;i<12;i++){const ym=y+'-'+String(i+1).padStart(2,'0');const v=m[i];if(v!=null&&v!==''){enc+=num(v);saisis++}else if(prev&&bienActive(b,ym))enc+=num(b.rent)*(12-num(b.vac))/12}
+  for(let i=0;i<12;i++){const ym=y+'-'+String(i+1).padStart(2,'0');const v=m[i];if(v!=null&&v!==''){enc+=num(v);saisis++}else if(prev&&bienActive(b,ym))enc+=rentOf(b,I).r}
   const ex=(R.ex||[]),exD=ex.filter(e=>e.ded!==false).reduce((s,e)=>s+num(e.amt),0),exT=ex.reduce((s,e)=>s+num(e.amt),0);
   const L=(b.loans||[]).map(x=>loanYear(x,y)),it=L.reduce((s,x)=>s+x.it,0),ins=L.reduce((s,x)=>s+x.ins,0),pay=L.reduce((s,x)=>s+x.pay+x.ins,0);
   const ch=chgYear(b),mg=enc*num(b.mgmt)/100;return{enc,saisis,ex,exD,exT,it,ins,pay,ch,mg}}
@@ -960,7 +961,7 @@ function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','av
   drawImmoSum()}
 function drawImmoSum(){const D=immoDraft,y=immoYear,M=immoMonthly(D);let crd=0,it=0,enc=0;
   D.biens.forEach((b,i)=>{const Y=bienYear(b,y,D,false),B=immoBase(b,Y),tx=Math.max(0,B.base)*(num(D.tmi)+17.2)/100;enc+=Y.enc;it+=Y.it;const nowL=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ymNow()).crd,0);crd+=nowL;const ml=M.lines.find(x=>x.b===b)||{r:0,mg:0,ch:0,lp:0,t:0},cf=ml.r-ml.mg-ml.ch-ml.lp-ml.t;
-    const el=$('#iK'+i);if(el)el.innerHTML=[['Loyer prévu / mois',E(ml.r),''],['Échéances / mois',E(ml.lp),''],['Charges / mois',E(ml.ch+ml.mg),''],['Impôt estimé / mois',E(ml.t),''],['Cash-flow / mois',Es(cf),'hl'],['Reste dû',E(nowL),'']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
+    const el=$('#iK'+i);if(el)el.innerHTML=[[ml.src&&ml.src!=='prévu'?'Loyer / mois ('+ml.src+')':'Loyer prévu / mois',E(ml.r),''],['Échéances / mois',E(ml.lp),''],['Charges / mois',E(ml.ch+ml.mg),''],['Impôt estimé / mois',E(ml.t),''],['Cash-flow / mois',Es(cf),'hl'],['Reste dû',E(nowL),'']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
     const t=$('#iT'+i);if(t)t.innerHTML=`<p class="lh">Pour la déclaration ${y} <button class="i" type="button" data-tip="Montants réels de l'année : loyers saisis dans la grille, dépenses cochées déductibles, intérêts et assurance d'emprunt calculés à partir des prêts, charges annuelles des paramètres. Vérifie-les avec tes relevés et ton gestionnaire avant de déclarer.">i</button></p><table class="tbl"><tbody>
       <tr><td>Loyers encaissés (${Y.saisis}/12 mois saisis)</td><td><b>${esc(E(Y.enc))}</b></td></tr>
       ${B.reg.startsWith('reel')?`<tr><td>Intérêts d'emprunt</td><td>${esc(E(Y.it))}</td></tr><tr><td>Assurance emprunteur</td><td>${esc(E(Y.ins))}</td></tr><tr><td>Charges annuelles (taxe foncière, copro, assurance…)</td><td>${esc(E(Y.ch))}</td></tr><tr><td>Frais de gestion</td><td>${esc(E(Y.mg))}</td></tr><tr><td>Dépenses déductibles</td><td>${esc(E(Y.exD))}</td></tr>`:''}
@@ -997,7 +998,7 @@ function drawPay(t){const pc=t.pc,au=!!budDraft.pay.trAuto;document.querySelecto
   $('#payM').innerHTML=pc.M.map((x,i)=>`<div title="${esc(mo[i]+' : net versé '+E(x.cash)+(x.extra.length?' ('+x.extra.join(', ')+')':'')+' · épargne '+E(sav[i]))}"><b>${esc(E(sav[i]))}</b><i class="${sav[i]<0?'neg':''}" style="height:${(Math.abs(sav[i])/mx*100).toFixed(1)}%"></i>${esc(mo[i])}</div>`).join('');
   $('#payT').innerHTML='<thead><tr><th>Mois</th><th>Brut</th><th>Net avant impôt</th><th>Impôt</th><th>Net versé</th><th>Épargne du mois</th><th></th></tr></thead><tbody>'+pc.M.map((x,i)=>`<tr><td>${mo[i]}</td><td>${esc(E(x.br))}</td><td>${esc(E(x.net))}</td><td>${esc(E(x.tax))}</td><td><b>${esc(E(x.cash))}</b></td><td class="${sav[i]<0?'neg':'pos'}">${esc(Es(sav[i]))}</td><td class="mut">${esc(x.extra.join(', '))}</td></tr>`).join('')+`</tbody><tfoot><tr><td>Année</td><td>${esc(E(pc.brut))}</td><td>${esc(E(pc.M.reduce((s,x)=>s+x.net,0)))}</td><td>${esc(E(pc.tax))}</td><td>${esc(E(pc.cash))}</td><td>${esc(Es(sav.reduce((a,b)=>a+b,0)))}</td><td></td></tr></tfoot>`}
 function drawImmoAuto(t){const im=t.im,row=(a,b,c)=>`<div class="row" style="padding:4px 0 8px"><span class="t"><b>${esc(a)}</b><span>${esc(b)}</span></span><span class="v"><b>${esc(E(c))}</b><span class="mut">par mois</span></span></div>`;
-  $('#bInAuto').insertAdjacentHTML('beforeend',im.lines.filter(l=>l.r).map(l=>row('Loyer · '+l.b.name,'Module Immobilier, vacance déduite',l.r)).join(''));
+  $('#bInAuto').insertAdjacentHTML('beforeend',im.lines.filter(l=>l.r).map(l=>row('Loyer · '+l.b.name,l.src==='prévu'?'Module Immobilier, vacance déduite':'Module Immobilier, '+l.src,l.r)).join(''));
   $('#bFixAuto').innerHTML=im.lines.map(l=>row(l.b.name,'Prêts '+E(l.lp)+' · charges '+E(l.ch+l.mg)+' · impôt '+E(l.t),l.lp+l.ch+l.mg+l.t)).join('')+(im.pin?row('Réduction Pinel','Module Immobilier',-im.pin):'')}
 function cashPlan(b){b=b||budOf();const pc=payCalc(b.pay),au=C_().dcaAuto,now=ymNow(),R=[];let cash=cashTotal();const c0=cash,bs=budSum(b),min=Math.max(0,bs.months*bs.out);
   for(let k=1;k<=12;k++){const ym=ymAdd(now,k),m=+ym.slice(5,7),im=immoMonthly(null,ym);
