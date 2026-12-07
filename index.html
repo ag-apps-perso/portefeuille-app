@@ -114,7 +114,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .eye .e-off{display:none}body.priv .eye .e-off{display:inline}body.priv .eye .e-open{display:none}
 /* accueil grand écran : tout visible sans défiler */
 @media(min-width:1000px) and (min-height:520px){
-  #p-accueil:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);height:max(680px,calc(100vh - 98px));gap:16px;align-items:stretch}
+  #p-accueil:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);height:max(440px,calc(100vh - var(--top,98px)));gap:16px;align-items:stretch}
   #p-accueil>.c-plat,#p-accueil>.c-rep,#p-accueil>.c-rend{align-self:stretch}
   #p-accueil>.hero{grid-column:1/9;grid-row:1;display:flex;flex-direction:column;margin:0}
   #p-accueil .hero .big{font-size:46px}
@@ -130,10 +130,22 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-accueil .c-rend .kpis div{padding:8px 10px}#p-accueil .c-rend .kpis b{font-size:16px}
 }
 @media(min-width:1000px) and (max-height:860px){#p-budget:not([hidden]){row-gap:8px!important}#p-budget .card{padding:10px 12px}#p-budget[data-bt=edit] .card .row{padding:3px 0}#p-budget .bmon .row{padding:3px 0}}
+@media(min-width:1000px) and (max-height:800px){
+  :root{--top:62px}
+  .app{padding-top:10px!important;padding-bottom:10px!important}
+  .bar{padding:0 0 8px!important}.bar b{font-size:19px!important}
+  .nav{padding-top:56px!important}.nav a{padding:4px 8px!important}.nav .sub a{padding:4px 10px!important}
+  .page h1{font-size:20px}
+  #p-accueil:not([hidden]),#p-allocation:not([hidden]),#p-budget:not([hidden]){gap:10px!important}
+  #p-accueil .hero .big{font-size:40px!important}
+  #evo{min-height:0!important}
+  .card{padding:10px 14px}
+}
+#lines.scroll{grid-template-rows:minmax(0,1fr)}#lines.scroll .lcol{overflow:auto;min-height:0;scrollbar-width:thin;padding-right:4px}#lines.scroll .lcol>.card{flex:0 0 auto}
 </style>
 <style>
 @media(min-width:1000px) and (min-height:520px){
-  #p-allocation:not([hidden]){grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto;height:max(620px,calc(100vh - 98px));gap:16px;align-items:stretch}
+  #p-allocation:not([hidden]){grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto;height:max(440px,calc(100vh - var(--top,98px)));gap:16px;align-items:stretch}
   #p-allocation>h1{grid-column:1/-1}
   #p-allocation>div.card{min-height:0;overflow:hidden;margin:0}
   #p-allocation>div.card:nth-of-type(3){overflow:auto;scrollbar-width:thin}
@@ -143,7 +155,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-allocation>div.card:nth-of-type(3){grid-column:2;grid-row:3;max-height:32vh}
   #p-allocation .ar{padding:9px 0;gap:4px 16px;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 110px minmax(0,270px);grid-template-areas:"nm tr nu me"}
   #p-allocation .ar .nm{grid-area:nm}#p-allocation .ar .track{grid-area:tr;grid-column:auto}#p-allocation .ar>.num{grid-area:nu;text-align:right}#p-allocation .ar .meta{grid-area:me;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:12px}#p-allocation #dca .row{padding:3px 0;line-height:1.2}#p-allocation #dca .row .t b,#p-allocation #dca .row .v b{font-size:14px}#p-allocation #dca .row .t span,#p-allocation #dca .row .v span{font-size:11.5px}#p-allocation #logDcaBtn{margin-top:8px!important}#p-allocation #dcaMsg:empty{display:none}#p-allocation .seg{margin-bottom:6px!important}#p-allocation #arb td{padding-top:6px;padding-bottom:6px}
-  #p-objectifs:not([hidden]){display:flex;flex-direction:column;align-items:stretch;height:max(580px,calc(100vh - 98px));gap:14px}
+  #p-objectifs:not([hidden]){display:flex;flex-direction:column;align-items:stretch;height:max(440px,calc(100vh - var(--top,98px)));gap:14px}
   #p-objectifs>.card{display:none;flex:1 1 0;min-height:0;overflow:hidden;margin:0;flex-direction:column}
   #p-objectifs[data-ot=tr]>.card:nth-of-type(2),#p-objectifs[data-ot=fi]>.card:nth-of-type(3),#p-objectifs[data-ot=ci]>.card:nth-of-type(4),#p-objectifs[data-ot=ci2]>.card:nth-of-type(4){display:flex}
   #p-objectifs[data-ot=ci] .ci2p,#p-objectifs[data-ot=ci2] .ci1{display:none}
@@ -329,7 +341,7 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
 @media(min-width:1000px){.page>.back{display:none}#p-budget>h1{grid-column:1/2;align-self:center}#p-budget>.btabs{grid-column:2/-1;justify-self:end;align-self:center}#p-budget:not([hidden]){row-gap:14px}}
 @media(min-width:1000px) and (min-height:520px){
   #p-budget [hidden]{display:none!important}#p-budget>.card,#p-budget>.cashf,#p-budget>.pay{align-self:stretch!important;min-height:0}#p-budget>.btabs{flex-wrap:nowrap;overflow-x:auto}#p-budget>.btabs button{padding:6px 10px;white-space:nowrap}
-  #p-budget:not([hidden]){height:max(600px,calc(100vh - 98px));align-content:stretch;grid-auto-rows:auto}
+  #p-budget:not([hidden]){height:max(440px,calc(100vh - var(--top,98px)));align-content:stretch;grid-auto-rows:auto}
   /* Vue du mois */
   #p-budget[data-bt=sum]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto}
   #p-budget .bmon{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;min-height:0;overflow:hidden;margin:0;padding:14px 18px}
@@ -1313,7 +1325,7 @@ function fitLines(){const L=$('#lines');if(!L)return;const cards=[...L.querySele
   let best=null;for(let n=2;n<=4;n++){if(W/n<300)break;const col=Array.from({length:n},()=>({h:0,c:[]}));for(const c of cards){const m=col.reduce((a,b)=>b.h<a.h?b:a);m.c.push(c);m.h+=w(c)}const hs=col.map(x=>x.h),sc=Math.max(...hs)-Math.min(...hs)+Math.max(...hs)*.15;if(!best||sc<best.sc)best={n,col,sc}}
   L.querySelectorAll('.lcol').forEach(x=>x.remove());L.style.gridTemplateColumns='repeat('+best.n+',minmax(0,1fr))';
   for(const x of best.col){const d=document.createElement('div');d.className='lcol';x.c.forEach(c=>{c.style.flexGrow=w(c);d.appendChild(c)});L.appendChild(d)}
-  L.style.minHeight='0';L.classList.remove('tight');if(!$('#p-portefeuille').hidden){const D=document.documentElement;if(D.scrollHeight>innerHeight)L.classList.add('tight');const top=L.getBoundingClientRect().top+scrollY;let av=innerHeight-top;L.style.minHeight=av+'px';const ov=D.scrollHeight-innerHeight;if(ov>0)L.style.minHeight=Math.max(0,av-ov)+'px'}}
+  L.style.minHeight='0';L.style.height='';L.classList.remove('tight','scroll');if(!$('#p-portefeuille').hidden){const D=document.documentElement;if(D.scrollHeight>innerHeight)L.classList.add('tight');const top=L.getBoundingClientRect().top+scrollY;let av=innerHeight-top;L.style.minHeight=av+'px';const ov=D.scrollHeight-innerHeight;if(ov>0)L.style.minHeight=Math.max(0,av-ov)+'px';if(D.scrollHeight>innerHeight+1){const pad=parseFloat(getComputedStyle($('.app')).paddingBottom)||0;L.classList.add('scroll');L.style.minHeight='0';L.style.height=Math.max(260,innerHeight-top-pad)+'px'}}}
 addEventListener('resize',()=>{clearTimeout(fitLines.t);fitLines.t=setTimeout(fitLines,120)});
 let objTab='tr';function setObjTab(t){objTab=t;$('#p-objectifs').dataset.ot=t;document.querySelectorAll('#objTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ot===t)))}
 setObjTab('tr');
