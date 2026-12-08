@@ -152,8 +152,8 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   #p-budget .bmon .mcols>div:first-child{grid-column:1;grid-row:1/3}
   #p-budget .bmon .mcols>div:last-child{display:contents!important}
   #p-budget .bmon .mcols>div:last-child>.lh{grid-column:2!important;grid-row:1}
-  #p-budget .bmon .mdonut{grid-column:2;grid-row:2}
-  #p-budget .bmon #bMonOut{grid-column:3;grid-row:1/3}
+  #p-budget .bmon .mdonut{grid-column:3;grid-row:1/3}
+  #p-budget .bmon #bMonOut{grid-column:2;grid-row:2}
   #p-budget .bmon .mdonut svg{width:min(100%,300px,max(90px,calc(100vh - 530px)))!important}#p-budget .pay #payM *{font-size:9.5px!important;white-space:nowrap}
 }
 /* lignes calculées (lecture seule) */
@@ -396,16 +396,12 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
   /* Salaire */
   #p-budget[data-bt=sal]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto}
   #p-budget .pay{margin:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:12px 16px}
-  #p-budget .pay .paygrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#p-budget .pay .paygrid fieldset{padding:6px 10px 0}#p-budget .pay .f{margin-bottom:4px;font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:6px;line-height:1.2}#p-budget .pay .f input,#p-budget .pay .f select{padding-left:9px;padding-right:9px;font-size:15px}#p-budget .pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto minmax(0,1fr);gap:10px;align-content:start}
+  #p-budget .pay .paygrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#p-budget .pay .paygrid fieldset{padding:6px 10px 0}#p-budget .pay .f{margin-bottom:4px;font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:6px;line-height:1.2}#p-budget .pay .f input,#p-budget .pay .f select{padding-left:9px;padding-right:9px;font-size:15px}#p-budget .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto minmax(0,1fr);gap:10px 18px;align-content:start}
 #p-budget .pay>.ch{grid-column:1/-1;grid-row:1;margin:0}
-#p-budget .pay .paygrid{display:contents!important}#p-budget .pay .paygrid fieldset{margin:0;min-width:0;align-self:start}
-#p-budget .pay .paygrid fieldset:nth-of-type(1){grid-column:1;grid-row:2}
-#p-budget .pay .paygrid fieldset:nth-of-type(2){grid-column:1;grid-row:3/5}
-#p-budget .pay .paygrid fieldset:nth-of-type(3){grid-column:2;grid-row:2}
-#p-budget .pay .paygrid fieldset:nth-of-type(5){grid-column:2;grid-row:3}
-#p-budget .pay .paygrid fieldset:nth-of-type(4){grid-column:3;grid-row:2/5}
-#p-budget .pay #payK{grid-column:4;grid-row:2;margin:0!important;grid-template-columns:1fr 1fr!important;align-content:start;gap:8px}#p-budget .pay #payK div{padding:8px 10px}#p-budget .pay #payK b{font-size:17px}
-#p-budget .pay #payM{grid-column:4;grid-row:3/5;gap:3px!important;height:auto!important;min-height:90px;margin:0!important;align-self:stretch}
+#p-budget .pay .paygrid{grid-column:1/3;grid-row:2/4;display:block!important;columns:2;column-gap:18px;min-height:0}#p-budget .pay .paygrid fieldset{margin:0 0 10px;min-width:0;break-inside:avoid;display:block}
+#p-budget .pay .paygrid fieldset:nth-of-type(4){break-before:column}
+#p-budget .pay #payK{grid-column:3;grid-row:2;margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-content:start;gap:8px}#p-budget .pay #payK div{padding:8px 10px}#p-budget .pay #payK b{font-size:17px}
+#p-budget .pay #payM{grid-column:3;grid-row:3;height:auto!important;min-height:120px;margin:0!important;align-self:stretch}
 #p-budget .pay>details{display:none}#p-budget .pay .paygrid fieldset:last-child{grid-column:auto}#p-budget .pay .trauto p{grid-column:1/-1;font-size:11px}#p-budget .pay .f input,#p-budget .pay .f select{min-height:32px;padding-top:2px;padding-bottom:2px}#p-budget .pay .f small{display:none}#p-budget .pay .chk{margin:2px 0 6px;font-size:12.5px}
   #p-budget .pay .pmonths{height:110px;margin:8px 0 2px}#p-budget .pay #payK{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
@@ -440,9 +436,9 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
   <div class="card pay bt-sal"><div class="ch"><h2>Salaire <button class="i" data-tip="Net versé mois par mois, calculé comme sur ton bulletin : cotisations hors CSG en % du brut + part salariale santé + CSG/CRDS 9,7 % sur 98,25 % du brut et la prévoyance/santé employeur. Net imposable = net avant impôt + CSG/CRDS non déductible + santé employeur, hors prime transport. Les primes et le 13e mois suivent les mêmes taux (plafond de la Sécu non appliqué). Intéressement et abondement : CSG/CRDS 9,7 % ; placés sur le PEE ou le PERCO, ils ne sont pas imposés et comptent comme épargne salariale.">i</button></h2></div>
     <div class="paygrid">
       <fieldset><legend>Salaire de base</legend><label class="f">Taux horaire brut (€)<input type="number" step="any" min="0" inputmode="decimal" data-pay="hourly"></label><label class="f">Heures par mois<input type="number" step="any" min="0" inputmode="decimal" data-pay="hours"><small>151,67 pour 35 h</small></label><label class="f">Prime d'ancienneté (€ brut / mois)<input type="number" step="any" min="0" inputmode="decimal" data-pay="anc"></label></fieldset><fieldset><legend>Cotisations salariales</legend><label class="f">Cotisations jusqu'au plafond Sécu (%)<input type="number" step="any" min="0" inputmode="decimal" data-pay="cotTA"><small>Sécu plafonnée 6,90 + complémentaire T1 4,01</small></label><label class="f">Cotisations sur tout le brut (%)<input type="number" step="any" min="0" inputmode="decimal" data-pay="cotAll"><small>Sécu déplafonnée 0,40 + CET 0,14</small></label><label class="f">Cotisations au-delà du plafond (%)<input type="number" step="any" min="0" inputmode="decimal" data-pay="cotTB"><small>Complémentaire T2 9,72 + prévoyance TB 0,74</small></label><label class="f">Plafond mensuel Sécu (€)<input type="number" step="any" min="0" inputmode="decimal" data-pay="pmss"></label><label class="f">Complémentaire santé, part salariale (€ / mois)<input type="number" step="any" min="0" inputmode="decimal" data-pay="mutSal"></label><label class="f">Prévoyance + santé, part employeur (€ / mois)<input type="number" step="any" min="0" inputmode="decimal" data-pay="prevPat"><small>Ajoutée à l'assiette CSG/CRDS</small></label><label class="f">dont santé employeur imposable (€ / mois)<input type="number" step="any" min="0" inputmode="decimal" data-pay="mutPat"></label><label class="f">Ajustement du net (€ / mois)<input type="number" step="any" inputmode="decimal" data-pay="adj"><small>Écart constaté avec ton bulletin : négatif si le calcul est trop haut</small></label></fieldset>
-      <fieldset><legend>Primes</legend><label class="chk"><input type="checkbox" data-pay="d13">13e mois en décembre</label><label class="f">Prime sur objectifs de mai (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="primeMai"></label><label class="f">Prime sur objectifs de novembre (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="primeNov"></label><label class="f">Intéressement moyen d'octobre (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="inter"></label><label class="chk"><input type="checkbox" data-pay="interPee">Intéressement placé sur le PEE</label></fieldset>
+      <fieldset><legend>Impôt</legend><label class="f">Taux de prélèvement à la source (%)<input type="number" step="any" min="0" inputmode="decimal" data-pay="pas"></label></fieldset><fieldset><legend>Primes</legend><label class="chk"><input type="checkbox" data-pay="d13">13e mois en décembre</label><label class="f">Prime sur objectifs de mai (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="primeMai"></label><label class="f">Prime sur objectifs de novembre (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="primeNov"></label><label class="f">Intéressement moyen d'octobre (€ brut)<input type="number" step="any" min="0" inputmode="decimal" data-pay="inter"></label><label class="chk"><input type="checkbox" data-pay="interPee">Intéressement placé sur le PEE</label></fieldset>
       <fieldset><legend>Avantages</legend><label class="chk"><input type="checkbox" data-pay="trAuto">Chèques calculés sur les jours travaillés</label><div class="trauto"><label class="f">Congés payés (jours)<input type="number" step="1" min="0" inputmode="decimal" data-pay="cp"></label><label class="f">Congés d'ancienneté (jours)<input type="number" step="1" min="0" inputmode="decimal" data-pay="cpAnc"></label><label class="f">Jours de fractionnement<input type="number" step="1" min="0" inputmode="decimal" data-pay="frac"></label><label class="f">RTT (jours)<input type="number" step="1" min="0" inputmode="decimal" data-pay="rtt"></label><p class="mut sm" id="trInfo" style="margin:0 0 8px"></p></div><div class="trman"><label class="f">Chèques déjeuner par mois<input type="number" step="any" min="0" inputmode="decimal" data-pay="trN"></label></div><label class="f">Part salariale par chèque (€)<input type="number" step="any" min="0" inputmode="decimal" data-pay="trSal"></label><label class="f">Part employeur par chèque (€)<input type="number" step="any" min="0" inputmode="decimal" data-pay="trPat"></label><label class="f">Abondement PERCO (€ brut par versement)<input type="number" step="any" min="0" inputmode="decimal" data-pay="abond"></label><label class="f">Versement de l'abondement<select data-pay="abondM"><option value="0">chaque mois</option><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12">décembre</option></select></label></fieldset>
-      <fieldset><legend>Impôt</legend><label class="f">Taux de prélèvement à la source (%)<input type="number" step="any" min="0" inputmode="decimal" data-pay="pas"></label></fieldset>
+      
     </div>
     <div class="kpis" id="payK" style="margin-top:12px"></div>
     <div class="pmonths" id="payM"></div>
@@ -459,7 +455,18 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
 .igrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.igrid label{display:flex;flex-direction:column;font-size:11px;color:var(--sl);gap:2px}.igrid input{min-height:36px;text-align:right;padding:4px 8px}
 .iloan{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-bottom:8px}.itax .tbl td:last-child{text-align:right}
 @media(max-width:600px){.igrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){#p-immo:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#p-immo>.card:first-of-type,#p-immo>.bact{grid-column:1/-1}#iBiens{display:contents}}
+@media(min-width:1000px){#p-immo:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1000px) and (min-height:400px){
+#p-immo:not([hidden]){height:max(440px,calc(100vh - var(--top,98px)));grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:12px;align-content:stretch}
+#p-immo>h1{margin:0}#p-immo>.bact{display:flex;align-items:center;gap:14px}#p-immo>.bact .btn{max-width:360px}#iBiens .ibien .kpis span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#p-immo>.card,#p-immo>.bact{margin:0}
+#p-immo>.card:first-of-type{padding:12px 18px}#p-immo>.card:first-of-type .kpis{margin:6px 0 0}#p-immo>.card:first-of-type .kpis div{padding:8px 12px}#p-immo>.card:first-of-type .grid2{margin-top:6px!important;gap:10px}#p-immo>.card:first-of-type .f{margin-bottom:0}
+#p-immo>.card:first-of-type .ch{margin:0}
+#iBiens{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;align-self:stretch!important;scrollbar-width:thin;padding-right:4px}
+#iBiens .ibien{margin:0;padding:12px 18px;flex:0 0 auto}
+#iBiens .ibien .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:6px 0 0}#iBiens .ibien .kpis div{padding:8px 12px}
+.ibdc{columns:2;column-gap:28px;margin-top:6px}.ibdc>*{break-inside:avoid}.ibdc .lh{break-after:avoid;margin-top:6px}
+}
+.ibd>summary{cursor:pointer;margin-top:10px;font-weight:700;font-size:13px;color:var(--sl)}.ibd[open]>summary{margin-bottom:4px}
 </style>
 <section class="page" id="p-immo" hidden>
   <a class="back" href="#plus">‹ Plus</a><h1>Immobilier</h1>
@@ -1036,13 +1043,14 @@ function immoBase(b,Y){const meu=b.type==='meuble',reg=b.regime||(meu?'micro-bic
   const ded=Y.it+Y.ins+Y.ch+Y.mg+Y.exD;return{reg,lab:(meu?'Réel BIC':'Réel foncier')+' : loyers − charges déductibles (hors amortissements)',base:Y.enc-ded,ded}}
 function immoTax(b,y,I,prev){I=I||immoOf();const Y=bienYear(b,y,I,prev),B=immoBase(b,Y);return Math.max(0,B.base)*(num(I.tmi)+17.2)/100}
 
-let immoDraft=null,immoYear=new Date().getFullYear();
+let immoDraft=null,immoYear=new Date().getFullYear();const immoOpen=new Set();
 function renderImmo(force){if(!force&&immoDraft&&$('#p-immo').contains(document.activeElement))return drawImmoSum();immoDraft=clone(immoOf());immoDraft.real=immoDraft.real||{};$('#iTmi').value=num(immoDraft.tmi)||'';$('#iPinel').value=num(immoDraft.pinel)||'';$('#iYear').innerHTML=[immoYear-1,immoYear,immoYear+1].concat([new Date().getFullYear()-1,new Date().getFullYear()]).filter((v,i,a)=>a.indexOf(v)===i).sort().map(y=>`<option${y===immoYear?' selected':''}>${y}</option>`).join('');drawImmo()}
 function bf(i,k,lab,v,extra=''){return`<label class="f">${lab}<input data-ib="${i}" data-k="${k}" value="${esc(v??'')}" ${extra}></label>`}
 function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   $('#iBiens').innerHTML=D.biens.map((b,i)=>{const R=((D.real[y]=D.real[y]||{})[b.id]=D.real[y][b.id]||{m:[],ex:[]});R.m=R.m||[];R.ex=R.ex||[];const meu=b.type==='meuble';
     return`<div class="card ibien"><div class="ch"><h2><span class="av" style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:11px;margin-right:8px;background:${meu?'#7c5cff':'#e2553b'};color:#fff">${meu?'M':'N'}</span>${esc(b.name||'Bien')}</h2><button type="button" class="x" data-act="iRmBien" data-i="${i}" aria-label="Supprimer ce bien">×</button></div>
     <div class="kpis" id="iK${i}"></div>
+    <details class="ibd" data-bid="${esc(b.id||i)}"${immoOpen.has(String(b.id||i))?' open':''}><summary>Détails : loyers encaissés, dépenses, déclaration, paramètres</summary><div class="ibdc">
     <p class="lh">Loyers encaissés en ${y} <button class="i" type="button" data-tip="Saisis ce que tu as vraiment reçu chaque mois (hors charges récupérables). Une case vide compte pour le loyer prévu dans les prévisions, mais pas dans le récapitulatif fiscal.">i</button></p>
     <div class="igrid">${mo.map((m,k)=>`<label><span>${m}</span><input type="number" step="any" inputmode="decimal" data-ib="${i}" data-rm="${k}" value="${esc(R.m[k]??'')}" placeholder="${esc(nf(num(b.rent)))}"></label>`).join('')}</div>
     <p class="lh">Dépenses de l'année <button type="button" class="btn ghost sm" data-act="iAddEx" data-i="${i}">+</button></p>
@@ -1061,7 +1069,7 @@ function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','av
     ${(b.charges||[]).map((c,k)=>`<div class="brow"><input data-ib="${i}" data-ch="${k}" data-k="label" value="${esc(c.label)}" aria-label="Libellé"><input type="number" step="any" data-ib="${i}" data-ch="${k}" data-k="amount" value="${esc(num(c.amount)||'')}" placeholder="0" aria-label="Montant"><select data-ib="${i}" data-ch="${k}" data-k="f">${[['m','par mois'],['q','par trimestre'],['y','par an']].map(o=>`<option value="${o[0]}"${c.f===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select data-ib="${i}" data-ch="${k}" data-k="mo" aria-label="Mois de paiement"${(c.f||'m')==='m'?' style="visibility:hidden"':''}>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'].map((m,j)=>`<option value="${j+1}"${moOf(c)===j+1?' selected':''}>${c.f==='q'?'dès ':'en '}${m}</option>`).join('')}</select><button type="button" class="x" data-act="iRmCh" data-i="${i}" data-k="${k}" aria-label="Retirer">×</button></div>`).join('')}
     <p class="lh">Prêts <button type="button" class="btn ghost sm" data-act="iAddLoan" data-i="${i}">+</button></p>
     ${(b.loans||[]).map((L,k)=>{const S=loanSched(L),now=loanAt(L,ymNow());return`<div class="iloan"><div class="grid2">${['name|Nom du prêt|text','crd|Capital restant dû (€)|number','date|À la date du|month','rate|Taux (%)|number','start|Première échéance|month','end|Dernière échéance|month','ins|Assurance (€ / mois)|number'].map(f=>{const[k2,l,t]=f.split('|');return`<label class="f">${l}<input type="${t}"${t==='number'?' step="any" inputmode="decimal"':''} data-ib="${i}" data-loan="${k}" data-k="${k2}" value="${esc(t==='number'?(num(L[k2])||''):(L[k2]||''))}"></label>`}).join('')}</div><p class="mut sm" style="margin:2px 0 8px">Échéance ${esc(E(S.pay,2))}${num(L.ins)?' + assurance '+esc(E(num(L.ins),2)):''} · ${S.n} mois restants · reste dû aujourd'hui ${esc(E(now.crd))} <button type="button" class="x" data-act="iRmLoan" data-i="${i}" data-k="${k}" aria-label="Retirer ce prêt" style="float:right">×</button></p></div>`}).join('')}
-    </details></div>`}).join('')||'<div class="card"><p class="mut">Aucun bien.</p></div>';
+    </details></div></details></div>`}).join('')||'<div class="card"><p class="mut">Aucun bien.</p></div>';
   drawImmoSum()}
 function drawImmoSum(){const D=immoDraft,y=immoYear,M=immoMonthly(D);{const pe=M.pe;$('#iPinelInfo').textContent=pe.th?'Réduction réellement obtenue ≈ '+E(pe.eff)+' / an : plafonnée à ton impôt sur le revenu estimé ('+E(pe.ir)+' : salaires + loyers)'+(pe.th>pe.ir?', l\'excédent de '+E(pe.th-pe.ir)+' est perdu':''):'Montant théorique : 2 % du prix par an pour 9 ans'}let crd=0,it=0,enc=0;
   D.biens.forEach((b,i)=>{const Y=bienYear(b,y,D,false),B=immoBase(b,Y),tx=Math.max(0,B.base)*(num(D.tmi)+17.2)/100;enc+=Y.enc;it+=Y.it;const nowL=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ymNow()).crd,0);crd+=nowL;const ml=M.lines.find(x=>x.b===b)||{r:0,mg:0,ch:0,lp:0,t:0},isP=num(D.pinel)>0&&/pinel/i.test((b.id||'')+' '+(b.name||'')),pr=isP?(M.pin||0):0,cf=ml.r-ml.mg-ml.ch-ml.lp-ml.t+pr;
@@ -1080,6 +1088,7 @@ function iSet(el){const D=immoDraft,i=+el.dataset.ib,b=D.biens[i],k=el.dataset.k
   if(el.dataset.loan!=null){b.loans[+el.dataset.loan][k]=isN?(v||0):v;return}
   b[k]=isN?(v||0):v}
 $('#p-immo').addEventListener('input',e=>{const el=e.target;if(el.id==='iTmi'){immoDraft.tmi=+el.value||0;drawImmoSum();return}if(el.id==='iPinel'){immoDraft.pinel=+el.value||0;drawImmoSum();return}if(el.dataset.ib==null)return;iSet(el);drawImmoSum()});
+$('#p-immo').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ibd')){d.open?immoOpen.add(d.dataset.bid):immoOpen.delete(d.dataset.bid)}},true);
 $('#p-immo').addEventListener('change',e=>{const el=e.target;if(el.id==='iYear'){immoYear=+el.value;drawImmo();return}if(el.dataset.ib==null)return;iSet(el);if(el.tagName==='SELECT'||el.dataset.loan!=null||el.type==='checkbox')drawImmo();else drawImmoSum()});
 $('#p-immo').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,D=immoDraft,i=+b.dataset.i,B=D.biens[i];
   if(a==='iAddBien'){D.biens.push({id:'b'+Date.now().toString(36),name:'Nouveau bien',type:'nu',regime:'micro-foncier',rent:0,vac:0,mgmt:0,charges:[{label:'Taxe foncière',amount:0,f:'y'},{label:'Assurance PNO',amount:0,f:'y'},{label:'Charges de copropriété non récupérables',amount:0,f:'q'}],loans:[]});drawImmo()}
@@ -1200,7 +1209,7 @@ async function flush(){
 }
 async function reload(force){
   if(!GH||pend.length||flushing)return;if(!force&&Date.now()-lastLoad<60000)return;
-  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.13 · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
+  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.14 · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
   catch(e){loaded=true;if(e.code===401||e.code===403)setSync('Jeton refusé ('+e.code+') : il a peut-être expiré. Modifie la connexion.',false);else if(e.code===404)setSync('data.json introuvable dans '+GH.o+'/'+GH.r+' (404) : vérifie le dépôt et la branche, et que le jeton y a accès.');else setSync('Hors ligne : affichage des dernières données enregistrées sur ce téléphone.');render()}
 }
 const put=(col,obj)=>{const{id,...body}=obj;const b=clone(body);return mutate(d=>{d[col][id]=clone(b)})};
