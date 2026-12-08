@@ -456,27 +456,47 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight
 .igrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.igrid label{display:flex;flex-direction:column;font-size:11px;color:var(--sl);gap:2px}.igrid input{min-height:36px;text-align:right;padding:4px 8px}
 .iloan{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-bottom:8px}.itax .tbl td:last-child{text-align:right}
 @media(max-width:600px){.igrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){#p-immo:not([hidden]){grid-template-columns:minmax(0,1fr)}}
-@media(min-width:1000px) and (min-height:400px){
-#p-immo:not([hidden]){height:max(440px,calc(100vh - var(--top,98px)));grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:12px;align-content:stretch}
-#p-immo>h1{margin:0}#p-immo>.bact{display:flex;align-items:center;gap:14px}#p-immo>.bact .btn{max-width:360px}#iBiens .ibien .kpis span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#p-immo>.card,#p-immo>.bact{margin:0}
-#p-immo>.card:first-of-type{padding:12px 18px}#p-immo>.card:first-of-type .kpis{margin:6px 0 0}#p-immo>.card:first-of-type .kpis div{padding:8px 12px}#p-immo>.card:first-of-type .grid2{margin-top:6px!important;gap:10px}#p-immo>.card:first-of-type .f{margin-bottom:0}
-#p-immo>.card:first-of-type .ch{margin:0}
-#iBiens{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;align-self:stretch!important;scrollbar-width:thin;padding-right:4px}
-#iBiens .ibien{margin:0;padding:12px 18px;flex:0 0 auto}
-#iBiens .ibien .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:6px 0 0}#iBiens .ibien .kpis div{padding:8px 12px}
-.ibdc{columns:2;column-gap:28px;margin-top:6px}.ibdc>*{break-inside:avoid}.ibdc .lh{break-after:avoid;margin-top:6px}
+#p-immo>.itabs{max-width:100%}
+.tbl.iov td,.tbl.iov th{text-align:right;white-space:nowrap}.tbl.iov td.nm,.tbl.iov th:first-child,.tbl.iov tfoot td:first-child{text-align:left}.tbl.iov .cf.neg{color:var(--neg)}.tbl.iov .cf.pos{color:var(--pos)}.tbl.iov tfoot td{font-weight:700;border-top:1px solid var(--ln)}
+.tbl.irent{min-width:900px}.tbl.irent th{text-align:center;font-size:11px}.tbl.irent td{padding:3px 2px}.tbl.irent td.nm{white-space:nowrap;padding-right:8px}.tbl.irent td.tot{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.tbl.irent input{min-height:34px;width:100%;text-align:right;padding:2px 6px;font-size:13.5px}
+.iexb .sub{display:flex;align-items:center;gap:8px;margin:8px 0 6px}
+.ichb,.itaxb,.iparb{padding:10px 0;border-top:1px solid var(--ln)}.ichb:first-child,.itaxb:first-child,.iparb:first-child{border-top:0;padding-top:0}
+.ichb h3,.itaxb h3,.iparb h3{display:flex;align-items:center;font-size:15px;margin:0 0 6px}
+.ichg2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 24px}
+.iloang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.iparg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.iyear{margin:0!important;min-width:110px}
+@media(min-width:1000px){
+#p-immo:not([hidden]){grid-template-columns:auto minmax(0,1fr)}#p-immo>h1{grid-column:1;align-self:center;margin:0}#p-immo>.itabs{grid-column:2;justify-self:end;align-self:center}#p-immo>.card,#p-immo>.bact{grid-column:1/-1;margin:0}
+#p-immo>.bact{display:flex;align-items:center;gap:14px}#p-immo>.bact .btn{max-width:360px}
+#iChg{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:0 28px}#iChg .ichb{border-top:0;padding-top:0}.iloang{grid-template-columns:repeat(4,minmax(0,1fr))}.iparg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.itaxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px 28px;margin-top:10px}.itaxg .itaxb{border:0;padding:0}
 }
-.ibd>summary{cursor:pointer;margin-top:10px;font-weight:700;font-size:13px;color:var(--sl)}.ibd[open]>summary{margin-bottom:4px}
+@media(min-width:1000px) and (min-height:400px){
+#p-immo:not([hidden]){height:max(440px,calc(100vh - var(--top,98px)));grid-template-rows:auto minmax(0,1fr) auto;row-gap:12px;align-content:stretch}
+#p-immo>.card{align-self:stretch!important;min-height:0;overflow:auto;scrollbar-width:thin;padding:14px 18px}
+}
 </style>
-<section class="page" id="p-immo" hidden>
+<section class="page" id="p-immo" data-it="sum" hidden>
   <a class="back" href="#plus">‹ Plus</a><h1>Immobilier</h1>
-  <div class="card"><div class="ch"><h2>Synthèse <button class="i" data-tip="Prévisions mensuelles (loyers prévus moins vacance, échéances de prêt, charges, gestion, impôt estimé) : elles alimentent automatiquement le Budget. Le récapitulatif de chaque bien utilise les loyers réellement saisis, pour ta déclaration.">i</button></h2><label class="f" style="margin:0;min-width:110px">Année<select id="iYear"></select></label></div>
+  <div class="seg itabs" id="iTabs" role="group" aria-label="Vue immobilier"><button data-it="sum" aria-pressed="true">Vue d'ensemble</button><button data-it="rent" aria-pressed="false">Loyers</button><button data-it="chg" aria-pressed="false">Charges et prêts</button><button data-it="tax" aria-pressed="false">Impôts</button><button data-it="par" aria-pressed="false">Paramètres</button></div>
+  <div class="card it-sum"><div class="ch"><h2>Vue d'ensemble <button class="i" data-tip="Prévisions mensuelles (loyers moyens encaissés ou prévus, échéances de prêt, charges, gestion, impôt estimé). Elles alimentent automatiquement le Budget.">i</button></h2></div>
     <div class="kpis" id="iK"></div>
-    <div class="grid2" style="margin-top:10px"><label class="f">Taux marginal d'imposition (%)<input id="iTmi" type="number" step="1" min="0" inputmode="decimal"><small>0, 11, 30, 41 ou 45 %. Les prélèvements sociaux (17,2 %) s'ajoutent.</small></label><label class="f">Réduction d'impôt Pinel (€ / an)<input id="iPinel" type="number" step="1" min="0" inputmode="decimal"><small id="iPinelInfo">Montant indiqué sur ton avis d'impôt</small></label></div>
-    <button type="button" class="btn ghost sm" data-act="iAddBien" style="margin-top:10px">+ Ajouter un bien</button>
+    <div style="overflow:auto;margin-top:12px"><table class="tbl iov" id="iOv"></table></div>
+    <p class="mut sm" style="margin-top:8px">Saisis tes loyers reçus dans <b>Loyers</b>, la taxe foncière et les prêts dans <b>Charges et prêts</b>, et retrouve ce qu'il faut déclarer dans <b>Impôts</b>.</p>
   </div>
-  <div id="iBiens"></div>
+  <div class="card it-rent" hidden><div class="ch"><h2>Loyers encaissés <button class="i" data-tip="Saisis ce que tu as vraiment reçu chaque mois (hors charges récupérables). Le Budget utilise la moyenne des 12 derniers mois saisis ; la déclaration utilise le total de l'année.">i</button></h2><label class="f iyear">Année<select id="iYear"></select></label></div>
+    <div style="overflow:auto"><table class="tbl irent" id="iRent"></table></div>
+    <p class="lh" style="margin-top:14px">Dépenses ponctuelles de l'année <span class="mut" style="text-transform:none;font-weight:400">(travaux, frais…)</span></p>
+    <div id="iEx"></div>
+  </div>
+  <div class="card it-chg" hidden><div class="ch"><h2>Charges et prêts <button class="i" data-tip="Charges payées par toi (taxe foncière, assurance PNO, copropriété non récupérable) avec leur mois de paiement, et tes prêts. Le Budget les reprend au bon mois.">i</button></h2></div><div id="iChg"></div></div>
+  <div class="card it-tax" hidden><div class="ch"><h2>Impôts</h2><label class="f iyear">Année<select id="iYear2"></select></label></div>
+    <div class="grid2"><label class="f">Taux marginal d'imposition (%)<input id="iTmi" type="number" step="1" min="0" inputmode="decimal"><small>0, 11, 30, 41 ou 45 %. Les prélèvements sociaux (17,2 %) s'ajoutent.</small></label><label class="f">Réduction d'impôt Pinel (€ / an)<input id="iPinel" type="number" step="1" min="0" inputmode="decimal"><small id="iPinelInfo">Montant indiqué sur ton avis d'impôt</small></label></div>
+    <div class="itaxg" id="iTax"></div>
+  </div>
+  <div class="card it-par" hidden><div class="ch"><h2>Paramètres des biens</h2><button type="button" class="btn ghost sm" data-act="iAddBien">+ Ajouter un bien</button></div><div id="iPar"></div></div>
   <div class="bact"><button class="btn wide" data-act="iSave">Enregistrer l'immobilier</button><span class="legsaisie"><span><i></i>à saisir</span><span><i class="e"></i>vide, à compléter</span><span>🔒 calculé automatiquement</span></span><p class="note" id="iMsg" aria-live="polite"></p></div>
 </section>
 
@@ -1044,43 +1064,48 @@ function immoBase(b,Y){const meu=b.type==='meuble',reg=b.regime||(meu?'micro-bic
   const ded=Y.it+Y.ins+Y.ch+Y.mg+Y.exD;return{reg,lab:(meu?'Réel BIC':'Réel foncier')+' : loyers − charges déductibles (hors amortissements)',base:Y.enc-ded,ded}}
 function immoTax(b,y,I,prev){I=I||immoOf();const Y=bienYear(b,y,I,prev),B=immoBase(b,Y);return Math.max(0,B.base)*(num(I.tmi)+17.2)/100}
 
-let immoDraft=null,immoYear=new Date().getFullYear();const immoOpen=new Set();
-function renderImmo(force){if(!force&&immoDraft&&$('#p-immo').contains(document.activeElement))return drawImmoSum();immoDraft=clone(immoOf());immoDraft.real=immoDraft.real||{};$('#iTmi').value=num(immoDraft.tmi)||'';$('#iPinel').value=num(immoDraft.pinel)||'';$('#iYear').innerHTML=[immoYear-1,immoYear,immoYear+1].concat([new Date().getFullYear()-1,new Date().getFullYear()]).filter((v,i,a)=>a.indexOf(v)===i).sort().map(y=>`<option${y===immoYear?' selected':''}>${y}</option>`).join('');drawImmo()}
+let immoDraft=null,immoYear=new Date().getFullYear(),immoTab='sum';const immoOpen=new Set();
+function setImmoTab(t){immoTab=t;$('#p-immo').dataset.it=t;document.querySelectorAll('#iTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.it===t)));document.querySelectorAll('#p-immo>.card').forEach(el=>el.hidden=!el.classList.contains('it-'+t))}
+function renderImmo(force){if(!force&&immoDraft&&$('#p-immo').contains(document.activeElement))return drawImmoSum();immoDraft=clone(immoOf());immoDraft.real=immoDraft.real||{};$('#iTmi').value=num(immoDraft.tmi)||'';$('#iPinel').value=num(immoDraft.pinel)||'';{const o=[immoYear-1,immoYear,immoYear+1].concat([new Date().getFullYear()-1,new Date().getFullYear()]).filter((v,i,a)=>a.indexOf(v)===i).sort().map(y=>`<option${y===immoYear?' selected':''}>${y}</option>`).join('');$('#iYear').innerHTML=o;$('#iYear2').innerHTML=o}setImmoTab(immoTab);drawImmo()}
 function bf(i,k,lab,v,extra=''){return`<label class="f">${lab}<input data-ib="${i}" data-k="${k}" value="${esc(v??'')}" ${extra}></label>`}
-function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  $('#iBiens').innerHTML=D.biens.map((b,i)=>{const R=((D.real[y]=D.real[y]||{})[b.id]=D.real[y][b.id]||{m:[],ex:[]});R.m=R.m||[];R.ex=R.ex||[];const meu=b.type==='meuble';
-    return`<div class="card ibien"><div class="ch"><h2><span class="av" style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:11px;margin-right:8px;background:${meu?'#7c5cff':'#e2553b'};color:#fff">${meu?'M':'N'}</span>${esc(b.name||'Bien')}</h2><button type="button" class="x" data-act="iRmBien" data-i="${i}" aria-label="Supprimer ce bien">×</button></div>
-    <div class="kpis" id="iK${i}"></div>
-    <details class="ibd" data-bid="${esc(b.id||i)}"${immoOpen.has(String(b.id||i))?' open':''}><summary>Détails : loyers encaissés, dépenses, déclaration, paramètres</summary><div class="ibdc">
-    <p class="lh">Loyers encaissés en ${y} <button class="i" type="button" data-tip="Saisis ce que tu as vraiment reçu chaque mois (hors charges récupérables). Une case vide compte pour le loyer prévu dans les prévisions, mais pas dans le récapitulatif fiscal.">i</button></p>
-    <div class="igrid">${mo.map((m,k)=>`<label><span>${m}</span><input type="number" step="any" inputmode="decimal" data-ib="${i}" data-rm="${k}" value="${esc(R.m[k]??'')}" placeholder="${esc(nf(num(b.rent)))}"></label>`).join('')}</div>
-    <p class="lh">Dépenses de l'année <button type="button" class="btn ghost sm" data-act="iAddEx" data-i="${i}">+</button></p>
-    <div>${R.ex.map((e,k)=>`<div class="brow" style="grid-template-columns:120px minmax(0,1fr) 100px 120px 36px"><input type="date" data-ib="${i}" data-ex="${k}" data-k="d" value="${esc(e.d||'')}" aria-label="Date"><input data-ib="${i}" data-ex="${k}" data-k="label" value="${esc(e.label||'')}" placeholder="Travaux, frais…" aria-label="Libellé"><input type="number" step="any" data-ib="${i}" data-ex="${k}" data-k="amt" value="${esc(num(e.amt)||'')}" placeholder="€" aria-label="Montant"><label class="chk" style="margin:0"><input type="checkbox" data-ib="${i}" data-ex="${k}" data-k="ded"${e.ded!==false?' checked':''}>déductible</label><button type="button" class="x" data-act="iRmEx" data-i="${i}" data-k="${k}" aria-label="Retirer">×</button></div>`).join('')||'<p class="mut sm">Aucune dépense ponctuelle.</p>'}</div>
-    <div class="itax" id="iT${i}"></div>
-    <details><summary>Paramètres du bien</summary><div class="grid2">
+function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],MO=mo;
+  const av=b=>{const meu=b.type==='meuble';return`<span class="av" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:10px;margin-right:8px;background:${meu?'#7c5cff':'#e2553b'};color:#fff;vertical-align:-4px">${meu?'M':'N'}</span>`};
+  D.biens.forEach(b=>{const R=((D.real[y]=D.real[y]||{})[b.id]=D.real[y][b.id]||{m:[],ex:[]});R.m=R.m||[];R.ex=R.ex||[]});
+  if(!D.biens.length){['#iOv','#iRent','#iEx','#iChg','#iTax'].forEach(q=>$(q).innerHTML='');$('#iChg').innerHTML=$('#iTax').innerHTML='<p class="mut">Aucun bien : ajoute-le dans Paramètres.</p>'}
+  /* Loyers : 1 ligne par bien, 12 mois */
+  $('#iRent').innerHTML=`<thead><tr><th>Bien</th>${mo.map(m=>`<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+D.biens.map((b,i)=>{const R=D.real[y][b.id];return`<tr><td class="nm">${av(b)}${esc(b.name||'Bien')}</td>${mo.map((m,k)=>`<td><input type="number" step="any" inputmode="decimal" data-ib="${i}" data-rm="${k}" value="${esc(R.m[k]??'')}" placeholder="${esc(num(b.rent)?nf(num(b.rent)):'')}" aria-label="${esc(b.name)} ${m}"></td>`).join('')}<td class="tot" id="iRT${i}"></td></tr>`}).join('')+'</tbody>';
+  $('#iEx').innerHTML=D.biens.map((b,i)=>{const R=D.real[y][b.id];return`<div class="iexb"><p class="sub">${av(b)}<b>${esc(b.name||'Bien')}</b> <button type="button" class="btn ghost sm" data-act="iAddEx" data-i="${i}">+ dépense</button></p>${R.ex.map((e,k)=>`<div class="brow" style="grid-template-columns:130px minmax(0,1fr) 100px 120px 36px"><input type="date" data-ib="${i}" data-ex="${k}" data-k="d" value="${esc(e.d||'')}" aria-label="Date"><input data-ib="${i}" data-ex="${k}" data-k="label" value="${esc(e.label||'')}" placeholder="Travaux, frais…" aria-label="Libellé"><input type="number" step="any" data-ib="${i}" data-ex="${k}" data-k="amt" value="${esc(num(e.amt)||'')}" placeholder="€" aria-label="Montant"><label class="chk" style="margin:0"><input type="checkbox" data-ib="${i}" data-ex="${k}" data-k="ded"${e.ded!==false?' checked':''}>déductible</label><button type="button" class="x" data-act="iRmEx" data-i="${i}" data-k="${k}" aria-label="Retirer">×</button></div>`).join('')||'<p class="mut sm" style="margin:0 0 6px">Aucune dépense.</p>'}</div>`}).join('');
+  /* Charges et prêts */
+  if(D.biens.length)$('#iChg').innerHTML=D.biens.map((b,i)=>`<div class="ichb"><h3>${av(b)}${esc(b.name||'Bien')}</h3><div class="ichg2"><div>
+    <p class="lh">Charges payées par toi <button type="button" class="btn ghost sm" data-act="iAddCh" data-i="${i}">+</button></p>
+    ${(b.charges||[]).map((c,k)=>`<div class="brow"><input data-ib="${i}" data-ch="${k}" data-k="label" value="${esc(c.label)}" aria-label="Libellé"><input type="number" step="any" data-ib="${i}" data-ch="${k}" data-k="amount" value="${esc(num(c.amount)||'')}" placeholder="0" aria-label="Montant"><select data-ib="${i}" data-ch="${k}" data-k="f">${[['m','/ mois'],['q','/ trim.'],['y','/ an']].map(o=>`<option value="${o[0]}"${c.f===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select data-ib="${i}" data-ch="${k}" data-k="mo" aria-label="Mois de paiement"${(c.f||'m')==='m'?' style="visibility:hidden"':''}>${MO.map((m,j)=>`<option value="${j+1}"${moOf(c)===j+1?' selected':''}>${c.f==='q'?'dès ':''}${m}</option>`).join('')}</select><button type="button" class="x" data-act="iRmCh" data-i="${i}" data-k="${k}" aria-label="Retirer">×</button></div>`).join('')||'<p class="mut sm">Aucune charge.</p>'}
+    </div><div>
+    <p class="lh">Prêts <button type="button" class="btn ghost sm" data-act="iAddLoan" data-i="${i}">+</button></p>
+    ${(b.loans||[]).map((L,k)=>{const S=loanSched(L),now=loanAt(L,ymNow());return`<div class="iloan"><div class="iloang">${['name|Nom du prêt|text','crd|Capital restant dû (€)|number','date|À la date du|month','rate|Taux (%)|number','ins|Assurance (€ / mois)|number','start|1re échéance|month','end|Dernière échéance|month'].map(f=>{const[k2,l,t]=f.split('|');return`<label class="f">${l}<input type="${t}"${t==='number'?' step="any" inputmode="decimal"':''} data-ib="${i}" data-loan="${k}" data-k="${k2}" value="${esc(t==='number'?(num(L[k2])||''):(L[k2]||''))}"></label>`}).join('')}</div><p class="mut sm" style="margin:2px 0 8px">🔒 Échéance ${esc(E(S.pay,2))}${num(L.ins)?' + assurance '+esc(E(num(L.ins),2)):''} · ${S.n} mois restants · reste dû aujourd'hui ${esc(E(now.crd))} <button type="button" class="x" data-act="iRmLoan" data-i="${i}" data-k="${k}" aria-label="Retirer ce prêt" style="float:right">×</button></p></div>`}).join('')||'<p class="mut sm">Aucun prêt.</p>'}
+    </div></div></div>`).join('');
+  /* Impôts : un récap par bien */
+  if(D.biens.length)$('#iTax').innerHTML=D.biens.map((b,i)=>`<div class="itaxb"><h3>${av(b)}${esc(b.name||'Bien')} <span class="mut" style="font-weight:400;font-size:12px">· ${esc({'micro-foncier':'Micro-foncier','reel':'Réel foncier','micro-bic':'Micro-BIC','reel-bic':'Réel BIC'}[b.regime||(b.type==='meuble'?'micro-bic':'micro-foncier')]||'')}</span></h3><div class="itax" id="iT${i}"></div></div>`).join('');
+  /* Paramètres */
+  $('#iPar').innerHTML=D.biens.map((b,i)=>{const meu=b.type==='meuble';return`<div class="iparb"><h3>${av(b)}${esc(b.name||'Bien')}<button type="button" class="x" data-act="iRmBien" data-i="${i}" aria-label="Supprimer ce bien" style="margin-left:auto">×</button></h3><div class="iparg">
       ${bf(i,'name','Nom',b.name)}<label class="f">Type<select data-ib="${i}" data-k="type"><option value="nu"${!meu?' selected':''}>Location nue</option><option value="meuble"${meu?' selected':''}>Location meublée</option></select></label>
       <label class="f">Régime fiscal<select data-ib="${i}" data-k="regime">${(meu?[['micro-bic','Micro-BIC'],['reel-bic','Réel BIC']]:[['micro-foncier','Micro-foncier'],['reel','Réel foncier']]).map(o=>`<option value="${o[0]}"${(b.regime||(meu?'micro-bic':'micro-foncier'))===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label>
-      ${bf(i,'rent','Loyer mensuel prévu, hors charges (€)',num(b.rent)||'','type="number" step="any" inputmode="decimal"')}
-      ${bf(i,'vac','Vacance prévue (mois par an)',num(b.vac)||'','type="number" step="0.5" min="0" max="12" inputmode="decimal"')}
+      ${bf(i,'rent','Loyer prévu / mois, hors charges (€)',num(b.rent)||'','type="number" step="any" inputmode="decimal" placeholder="moyenne des loyers saisis"')}
+      ${bf(i,'vac','Vacance prévue (mois / an)',num(b.vac)||'','type="number" step="0.5" min="0" max="12" inputmode="decimal"')}
       ${bf(i,'mgmt','Frais de gestion (% des loyers)',num(b.mgmt)||'','type="number" step="any" inputmode="decimal"')}
       ${bf(i,'value','Valeur estimée (€)',num(b.value)||'','type="number" step="any" inputmode="decimal"')}
       ${bf(i,'sale','Vente prévue (mois)',b.sale||'','type="month"')}
-    </div>
-    <p class="lh">Charges annuelles <button type="button" class="btn ghost sm" data-act="iAddCh" data-i="${i}">+</button></p>
-    ${(b.charges||[]).map((c,k)=>`<div class="brow"><input data-ib="${i}" data-ch="${k}" data-k="label" value="${esc(c.label)}" aria-label="Libellé"><input type="number" step="any" data-ib="${i}" data-ch="${k}" data-k="amount" value="${esc(num(c.amount)||'')}" placeholder="0" aria-label="Montant"><select data-ib="${i}" data-ch="${k}" data-k="f">${[['m','par mois'],['q','par trimestre'],['y','par an']].map(o=>`<option value="${o[0]}"${c.f===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select data-ib="${i}" data-ch="${k}" data-k="mo" aria-label="Mois de paiement"${(c.f||'m')==='m'?' style="visibility:hidden"':''}>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'].map((m,j)=>`<option value="${j+1}"${moOf(c)===j+1?' selected':''}>${c.f==='q'?'dès ':'en '}${m}</option>`).join('')}</select><button type="button" class="x" data-act="iRmCh" data-i="${i}" data-k="${k}" aria-label="Retirer">×</button></div>`).join('')}
-    <p class="lh">Prêts <button type="button" class="btn ghost sm" data-act="iAddLoan" data-i="${i}">+</button></p>
-    ${(b.loans||[]).map((L,k)=>{const S=loanSched(L),now=loanAt(L,ymNow());return`<div class="iloan"><div class="grid2">${['name|Nom du prêt|text','crd|Capital restant dû (€)|number','date|À la date du|month','rate|Taux (%)|number','start|Première échéance|month','end|Dernière échéance|month','ins|Assurance (€ / mois)|number'].map(f=>{const[k2,l,t]=f.split('|');return`<label class="f">${l}<input type="${t}"${t==='number'?' step="any" inputmode="decimal"':''} data-ib="${i}" data-loan="${k}" data-k="${k2}" value="${esc(t==='number'?(num(L[k2])||''):(L[k2]||''))}"></label>`}).join('')}</div><p class="mut sm" style="margin:2px 0 8px">Échéance ${esc(E(S.pay,2))}${num(L.ins)?' + assurance '+esc(E(num(L.ins),2)):''} · ${S.n} mois restants · reste dû aujourd'hui ${esc(E(now.crd))} <button type="button" class="x" data-act="iRmLoan" data-i="${i}" data-k="${k}" aria-label="Retirer ce prêt" style="float:right">×</button></p></div>`}).join('')}
-    </details></div></details></div>`}).join('')||'<div class="card"><p class="mut">Aucun bien.</p></div>';
+    </div></div>`}).join('')||'<p class="mut">Aucun bien.</p>';
   drawImmoSum()}
-function drawImmoSum(){const D=immoDraft,y=immoYear,M=immoMonthly(D);{const pe=M.pe;$('#iPinelInfo').textContent=pe.th?'Réduction réellement obtenue ≈ '+E(pe.eff)+' / an : plafonnée à ton impôt sur le revenu estimé ('+E(pe.ir)+' : salaires + loyers)'+(pe.th>pe.ir?', l\'excédent de '+E(pe.th-pe.ir)+' est perdu':''):'Montant théorique : 2 % du prix par an pour 9 ans'}let crd=0,it=0,enc=0;
+function drawImmoSum(){const D=immoDraft,y=immoYear,M=immoMonthly(D);{const pe=M.pe;$('#iPinelInfo').textContent=pe.th?'Réduction réellement obtenue ≈ '+E(pe.eff)+' / an : plafonnée à ton impôt sur le revenu estimé ('+E(pe.ir)+' : salaires + loyers)'+(pe.th>pe.ir?', l\'excédent de '+E(pe.th-pe.ir)+' est perdu':''):'Montant théorique : 2 % du prix par an pour 9 ans'}let crd=0,it=0,enc=0;const ov=[];
   D.biens.forEach((b,i)=>{const Y=bienYear(b,y,D,false),B=immoBase(b,Y),tx=Math.max(0,B.base)*(num(D.tmi)+17.2)/100;enc+=Y.enc;it+=Y.it;const nowL=(b.loans||[]).reduce((s,L)=>s+loanAt(L,ymNow()).crd,0);crd+=nowL;const ml=M.lines.find(x=>x.b===b)||{r:0,mg:0,ch:0,lp:0,t:0},isP=num(D.pinel)>0&&/pinel/i.test((b.id||'')+' '+(b.name||'')),pr=isP?(M.pin||0):0,cf=ml.r-ml.mg-ml.ch-ml.lp-ml.t+pr;
-    const el=$('#iK'+i);if(el)el.innerHTML=[[ml.src&&ml.src!=='prévu'?'Loyer / mois ('+ml.src+')':'Loyer prévu / mois',E(ml.r),''],['Échéances / mois',E(ml.lp),''],['Charges / mois',E(ml.ch+ml.mg),''],['Impôt estimé / mois',E(ml.t),''],...(isP?[['Réduction Pinel / mois',Es(pr),'']]:[]),['Cash-flow / mois',Es(cf),'hl'],['Reste dû',E(nowL),'']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('');
+    ov.push(`<tr><td class="nm">${esc(b.name||'Bien')}</td><td>${esc(E(ml.r))}</td><td>${ml.lp>=0.5?'−'+esc(E(ml.lp)):'—'}</td><td>${ml.ch+ml.mg>=0.5?'−'+esc(E(ml.ch+ml.mg)):'—'}</td><td>${ml.t>=0.5?'−'+esc(E(ml.t)):'—'}</td><td>${pr?'+'+esc(E(pr)):'—'}</td><td class="cf ${cf<0?'neg':'pos'}"><b>${esc(Es(cf))}</b></td><td>${esc(E(nowL))}</td></tr>`);{const rt=$('#iRT'+i);if(rt)rt.textContent=E(Y.enc)}
     const t=$('#iT'+i);if(t)t.innerHTML=`<p class="lh">Pour la déclaration ${y} <button class="i" type="button" data-tip="Montants réels de l'année : loyers saisis dans la grille, dépenses cochées déductibles, intérêts et assurance d'emprunt calculés à partir des prêts, charges annuelles des paramètres. Vérifie-les avec tes relevés et ton gestionnaire avant de déclarer.">i</button></p><table class="tbl"><tbody>
       <tr><td>Loyers encaissés (${Y.saisis}/12 mois saisis)</td><td><b>${esc(E(Y.enc))}</b></td></tr>
       ${B.reg.startsWith('reel')?`<tr><td>Intérêts d'emprunt</td><td>${esc(E(Y.it))}</td></tr><tr><td>Assurance emprunteur</td><td>${esc(E(Y.ins))}</td></tr><tr><td>Charges annuelles (taxe foncière, copro, assurance…)</td><td>${esc(E(Y.ch))}</td></tr><tr><td>Frais de gestion</td><td>${esc(E(Y.mg))}</td></tr><tr><td>Dépenses déductibles</td><td>${esc(E(Y.exD))}</td></tr>`:''}
       <tr><td>${esc(B.lab)}</td><td><b>${esc(E(B.base))}</b></td></tr>
       <tr><td>Impôt + prélèvements sociaux estimés (TMI ${esc(nf(num(D.tmi)))} % + 17,2 %)</td><td>${esc(E(tx))}</td></tr>
       <tr><td>Remboursé sur les prêts en ${y} (dont capital ${esc(E((b.loans||[]).reduce((s,L)=>s+loanYear(L,y).cap,0)))})</td><td>${esc(E(Y.pay))}</td></tr></tbody></table>`});
+  $('#iOv').innerHTML=D.biens.length?`<thead><tr><th>Bien</th><th>Loyer</th><th>Prêts</th><th>Charges</th><th>Impôt</th><th>Réduction Pinel</th><th>Cash-flow</th><th>Reste dû</th></tr></thead><tbody>${ov.join('')}</tbody>`+`<tfoot><tr><td>Total / mois</td><td>${esc(E(M.rent))}</td><td colspan="4"></td><td class="cf"><b>${esc(Es(M.rent-M.out))}</b></td><td>${esc(E(crd))}</td></tr></tfoot>`:'<tbody><tr><td class="mut">Aucun bien : ajoute-le dans Paramètres.</td></tr></tbody>';
   $('#iK').innerHTML=[['Loyers prévus / mois',E(M.rent),''],['Sorties / mois (prêts, charges, impôt)',E(M.out),''],['Cash-flow immobilier / mois',Es(M.rent-M.out),'hl'],['Loyers encaissés '+y,E(enc),''],['Intérêts '+y,E(it),''],['Capital restant dû',E(crd),'']].map(k=>`<div class="${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('')}
 function iSet(el){const D=immoDraft,i=+el.dataset.ib,b=D.biens[i],k=el.dataset.k,isN=el.type==='number',v=el.type==='checkbox'?el.checked:isN?(String(el.value).trim()===''?null:+String(el.value).replace(',','.')):el.value;
   if(el.dataset.rm!=null){const R=D.real[immoYear][b.id];R.m[+el.dataset.rm]=v;return}
@@ -1090,7 +1115,8 @@ function iSet(el){const D=immoDraft,i=+el.dataset.ib,b=D.biens[i],k=el.dataset.k
   b[k]=isN?(v||0):v}
 $('#p-immo').addEventListener('input',e=>{const el=e.target;if(el.id==='iTmi'){immoDraft.tmi=+el.value||0;drawImmoSum();return}if(el.id==='iPinel'){immoDraft.pinel=+el.value||0;drawImmoSum();return}if(el.dataset.ib==null)return;iSet(el);drawImmoSum()});
 $('#p-immo').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ibd')){d.open?immoOpen.add(d.dataset.bid):immoOpen.delete(d.dataset.bid)}},true);
-$('#p-immo').addEventListener('change',e=>{const el=e.target;if(el.id==='iYear'){immoYear=+el.value;drawImmo();return}if(el.dataset.ib==null)return;iSet(el);if(el.tagName==='SELECT'||el.dataset.loan!=null||el.type==='checkbox')drawImmo();else drawImmoSum()});
+$('#p-immo').addEventListener('change',e=>{const el=e.target;if(el.id==='iYear'||el.id==='iYear2'){immoYear=+el.value;$('#iYear').value=$('#iYear2').value=el.value;drawImmo();return}if(el.dataset.ib==null)return;iSet(el);if(el.tagName==='SELECT'||el.dataset.loan!=null||el.type==='checkbox')drawImmo();else drawImmoSum()});
+$('#iTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(b)setImmoTab(b.dataset.it)});
 $('#p-immo').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,D=immoDraft,i=+b.dataset.i,B=D.biens[i];
   if(a==='iAddBien'){D.biens.push({id:'b'+Date.now().toString(36),name:'Nouveau bien',type:'nu',regime:'micro-foncier',rent:0,vac:0,mgmt:0,charges:[{label:'Taxe foncière',amount:0,f:'y'},{label:'Assurance PNO',amount:0,f:'y'},{label:'Charges de copropriété non récupérables',amount:0,f:'q'}],loans:[]});drawImmo()}
   else if(a==='iRmBien'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Supprimer ?';return}D.biens.splice(i,1);drawImmo()}
@@ -1210,7 +1236,7 @@ async function flush(){
 }
 async function reload(force){
   if(!GH||pend.length||flushing)return;if(!force&&Date.now()-lastLoad<60000)return;
-  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.15 · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
+  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.16 · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
   catch(e){loaded=true;if(e.code===401||e.code===403)setSync('Jeton refusé ('+e.code+') : il a peut-être expiré. Modifie la connexion.',false);else if(e.code===404)setSync('data.json introuvable dans '+GH.o+'/'+GH.r+' (404) : vérifie le dépôt et la branche, et que le jeton y a accès.');else setSync('Hors ligne : affichage des dernières données enregistrées sur ce téléphone.');render()}
 }
 const put=(col,obj)=>{const{id,...body}=obj;const b=clone(body);return mutate(d=>{d[col][id]=clone(b)})};
