@@ -1027,7 +1027,7 @@ function renderHome(){
 const FREQ={m:1,q:3,y:12};const BUDDEF={months:3,items:[{k:'in',label:'Salaire net',amount:0,f:'m'},{k:'fix',label:'Loyer',amount:0,f:'m'},{k:'fix',label:'Électricité / gaz',amount:0,f:'m'},{k:'fix',label:'Internet et mobile',amount:0,f:'m'},{k:'fix',label:'Assurance habitation',amount:0,f:'y'},{k:'fix',label:'Assurance auto',amount:0,f:'y'},{k:'fix',label:'Abonnements',amount:0,f:'m'},{k:'var',label:'Courses',amount:0,f:'m'},{k:'var',label:'Carburant',amount:0,f:'m'},{k:'var',label:'Loisirs et sorties',amount:0,f:'m'}]};
 const budOf=()=>{const b=C_().bud;return b&&Array.isArray(b.items)?b:BUDDEF};
 const perM=it=>num(it.amount)/(FREQ[it.f]||1);
-const moGuess=l=>{l=String(l||'').toLowerCase();return /vacance|week/.test(l)?8:/cadeau|noël|noel/.test(l)?12:/taxe fonci/.test(l)?10:/rentrée|scolar/.test(l)?9:/pneu|entretien|révision/.test(l)?4:1};
+const moGuess=l=>{l=String(l||'').toLowerCase();return /\bcfe\b|cotisation fonci/.test(l)?12:/vacance|week/.test(l)?8:/cadeau|noël|noel/.test(l)?12:/taxe fonci/.test(l)?10:/rentrée|scolar/.test(l)?9:/pneu|entretien|révision/.test(l)?4:1};
 const moOf=it=>Math.round(num(it.mo))||moGuess(it.label);
 const itemAt=(it,m)=>it.f==='m'||!it.f?num(it.amount):it.f==='q'?(((m-moOf(it))%3+3)%3===0?num(it.amount):0):(m===moOf(it)?num(it.amount):0);
 function budSum(b){b=b||budOf();const t={in:0,fix:0,var:0};for(const it of b.items)t[it.k]=(t[it.k]||0)+perM(it);const pc=payCalc(b.pay);if(pc.on)t.in+=pc.cash/12;const im=immoMonthly();t.in+=im.rent;t.fix+=im.out;return{...t,out:t.fix+t.var,months:num(b.months),pc,im,other:t.in-(pc.on?(pc.cash+pc.tr)/12:0)}}
@@ -1086,7 +1086,7 @@ let immoDraft=null,immoYear=new Date().getFullYear(),immoTab='sum';const immoOpe
 function setImmoTab(t){immoTab=t;$('#p-immo').dataset.it=t;document.querySelectorAll('#iTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.it===t)));document.querySelectorAll('#p-immo>.card').forEach(el=>el.hidden=!el.classList.contains('it-'+t))}
 function renderImmo(force){if(!force&&immoDraft&&$('#p-immo').contains(document.activeElement))return drawImmoSum();immoDraft=clone(immoOf());immoDraft.real=immoDraft.real||{};$('#iTmi').value=num(immoDraft.tmi)||'';$('#iPinel').value=num(immoDraft.pinel)||'';{const o=[immoYear-1,immoYear,immoYear+1].concat([new Date().getFullYear()-1,new Date().getFullYear()]).filter((v,i,a)=>a.indexOf(v)===i).sort().map(y=>`<option${y===immoYear?' selected':''}>${y}</option>`).join('');$('#iYear').innerHTML=o;$('#iYear2').innerHTML=o}setImmoTab(immoTab);drawImmo()}
 function bf(i,k,lab,v,extra=''){return`<label class="f">${lab}<input data-ib="${i}" data-k="${k}" value="${esc(v??'')}" ${extra}></label>`}
-function drawImmo(){const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],MO=mo;
+function drawImmo(){immoDraft.biens.forEach(b=>{if(b.type==='meuble'&&!(b.charges||[]).some(c=>/\bcfe\b|cotisation fonci/i.test(c.label||''))){(b.charges=b.charges||[]).splice(1,0,{label:'Cotisation foncière des entreprises (CFE)',amount:0,f:'y',mo:12})}});const D=immoDraft,y=immoYear,mo=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],MO=mo;
   const av=b=>{const meu=b.type==='meuble';return`<span class="av" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:10px;margin-right:8px;background:${meu?'#7c5cff':'#e2553b'};color:#fff;vertical-align:-4px">${meu?'M':'N'}</span>`};
   D.biens.forEach(b=>{const R=((D.real[y]=D.real[y]||{})[b.id]=D.real[y][b.id]||{m:[],ex:[]});R.m=R.m||[];R.ex=R.ex||[]});
   if(!D.biens.length){['#iOv','#iRent','#iChg','#iTax'].forEach(q=>$(q).innerHTML='');$('#iChg').innerHTML=$('#iTax').innerHTML='<p class="mut">Aucun bien : ajoute-le dans Paramètres.</p>'}
@@ -1255,7 +1255,7 @@ async function flush(){
 }
 async function reload(force){
   if(!GH||pend.length||flushing)return;if(!force&&Date.now()-lastLoad<60000)return;
-  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.17 · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
+  try{const r=await ghGet();lastLoad=Date.now();if(r.sha!==SHA){DATA=r.data;SHA=r.sha;applyData();cacheLocal();render()}loaded=true;setSync('v7.17b · À jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').')}
   catch(e){loaded=true;if(e.code===401||e.code===403)setSync('Jeton refusé ('+e.code+') : il a peut-être expiré. Modifie la connexion.',false);else if(e.code===404)setSync('data.json introuvable dans '+GH.o+'/'+GH.r+' (404) : vérifie le dépôt et la branche, et que le jeton y a accès.');else setSync('Hors ligne : affichage des dernières données enregistrées sur ce téléphone.');render()}
 }
 const put=(col,obj)=>{const{id,...body}=obj;const b=clone(body);return mutate(d=>{d[col][id]=clone(b)})};
